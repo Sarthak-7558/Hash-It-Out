@@ -109,6 +109,8 @@ export const userDetailsData = {
         riskLevel: 'High',
         status: 'Critical Attention Needed',
         lastCheckIn: '2 hours ago',
+        aiAnalysis: 'User exhibits escalating anxiety markers in voice modulation and drastic reduction in sleep duration. High probability of academic burnout.',
+        stressContext: 'Academic Pressure',
         metrics: {
             sentiment: 35, // Low sentiment
             sleep: 85, // High irregularity
@@ -118,6 +120,7 @@ export const userDetailsData = {
         interventionLog: [
             { date: '2024-02-10', type: 'AI Chat', notes: 'Detecting signs of severe anxiety. Suggested breathing exercises.' },
             { date: '2024-02-08', type: 'Alert', notes: 'Sleep pattern disrupted for 3 consecutive days.' },
+            { date: '2024-02-05', type: 'Self-Report', notes: 'User logged "Overwhelmed" mood.' },
         ]
     },
     'USR-2024-002': {
@@ -129,6 +132,8 @@ export const userDetailsData = {
         riskLevel: 'High',
         status: 'Monitoring Required',
         lastCheckIn: '5 hours ago',
+        aiAnalysis: 'Consistent social withdrawal observed combined with negative sentiment in journal entries.',
+        stressContext: 'Social Isolation',
         metrics: {
             sentiment: 42,
             sleep: 70,
@@ -137,6 +142,7 @@ export const userDetailsData = {
         },
         interventionLog: [
             { date: '2024-02-09', type: 'AI Chat', notes: 'User reported feeling overwhelmed with exams.' },
+            { date: '2024-02-07', type: 'System', notes: 'Missed scheduled check-in.' },
         ]
     },
     // Default fallback for others
