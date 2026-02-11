@@ -12,6 +12,7 @@ import AdminDashboard from '@/pages/AdminDashboard'
 
 
 import AdminUserDetails from '@/pages/AdminUserDetails'
+import AdminCriticalCases from '@/pages/AdminCriticalCases'
 
 
 function Routings() {
@@ -28,6 +29,7 @@ function Routings() {
             <Route path="history" element={<History />} />
             <Route path="admin-dashboard" element={<AdminDashboard />} />
             <Route path="admin-user/:id" element={<AdminUserDetails />} />
+            <Route path="admin-critical" element={<AdminCriticalCases />} />
           </Route>
         </Routes>
       </Router>

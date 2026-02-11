@@ -52,7 +52,10 @@ const CriticalAlerts = ({ data }) => {
 
                 {/* Action */}
                 <div>
-                    <button className="flex items-center gap-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors bg-red-500/10 hover:bg-red-500/20 px-4 py-2.5 rounded-lg border border-red-500/20">
+                    <button
+                        onClick={() => navigate('/app/admin-critical')}
+                        className="flex items-center gap-2 text-sm font-medium text-red-400 hover:text-red-300 transition-colors bg-red-500/10 hover:bg-red-500/20 px-4 py-2.5 rounded-lg border border-red-500/20"
+                    >
                         View All Cases
                         <ArrowRight className="w-4 h-4" />
                     </button>
