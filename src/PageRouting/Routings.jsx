@@ -7,6 +7,8 @@ import Subjects from '@/pages/subjects'
 import Contest from '@/pages/contest'
 import Ranking from '@/pages/ranking'
 import History from '@/pages/history'
+import AdminDashboard from '@/pages/AdminDashboard'
+
 
 
 function Routings() {
@@ -21,7 +23,7 @@ function Routings() {
               <Route path="contest" element={<Contest />} />
               <Route path="ranking" element={<Ranking />} />
               <Route path="history" element={<History />} />
-
+              <Route path="admin-dashboard" element={<AdminDashboard />} />
             </Route>
             </Routes>
         </Router>

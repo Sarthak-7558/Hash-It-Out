@@ -1,0 +1,69 @@
+
+import React, { useState } from 'react';
+import TopNavbar from '../components/TopNavbar';
+import StatCard from '../components/StatCard';
+import RiskTable from '../components/RiskTable';
+import RiskTrendChart from '../components/RiskTrendChart';
+import RiskDistributionCard from '../components/RiskDistributionCard';
+import { dashboardStats, riskMonitoringData, riskTrendData, riskDistributionData } from '../lib/mockData';
+import { ChevronDown, Calendar } from 'lucide-react';
+
+const AdminDashboard = () => {
+    const [timeRange, setTimeRange] = useState('Last 7 Days');
+
+    return (
+        <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30">
+            <TopNavbar />
+
+            <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+                {/* Header Section */}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h1 className="text-3xl font-bold text-slate-100 tracking-tight">Mental Health Risk Monitoring</h1>
+                        <p className="text-slate-400 mt-1">Real-time early intervention analytics and student insights.</p>
+                    </div>
+
+                    <div className="relative group">
+                        <button className="flex items-center gap-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 px-4 py-2 rounded-lg transition-all shadow-sm group-hover:shadow-md">
+                            <Calendar className="w-4 h-4 text-indigo-400" />
+                            <span className="text-sm font-medium">{timeRange}</span>
+                            <ChevronDown className="w-4 h-4 text-slate-500" />
+                        </button>
+                        {/* Dropdown placeholder - would implement actual state logic here */}
+                    </div>
+                </div>
+
+                {/* Stats Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {dashboardStats.map((stat, index) => (
+                        <StatCard
+                            key={index}
+                            title={stat.title}
+                            value={stat.value}
+                            trend={stat.trend}
+                            icon={stat.icon}
+                            trendUp={stat.trendUp}
+                        />
+                    ))}
+                </div>
+
+                {/* Analytics Section */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[400px]">
+                    <div className="lg:col-span-2 h-full">
+                        <RiskTrendChart data={riskTrendData} />
+                    </div>
+                    <div className="lg:col-span-1 h-full">
+                        <RiskDistributionCard data={riskDistributionData} />
+                    </div>
+                </div>
+
+                {/* Risk Monitoring Section */}
+                <div className="space-y-4">
+                    <RiskTable data={riskMonitoringData} />
+                </div>
+            </main>
+        </div>
+    );
+};
+
+export default AdminDashboard;
