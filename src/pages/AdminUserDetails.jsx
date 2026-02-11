@@ -1,7 +1,7 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Clock, Activity, Moon, Smartphone, Users as UsersIcon, Brain, AlertCircle, Calendar } from 'lucide-react';
+import { ArrowLeft, Clock, Activity, Moon, Smartphone, Users as UsersIcon, Brain, AlertCircle, Calendar, ShieldAlert, UserCheck, CheckCircle } from 'lucide-react';
 import { userDetailsData, riskTrendData } from '../lib/mockData';
 import RiskBadge from '../components/RiskBadge';
 import RiskTrendChart from '../components/RiskTrendChart';
@@ -36,6 +36,11 @@ const AdminUserDetails = () => {
     };
 
     const isHighRisk = user.riskScore > 80;
+
+    const [interventionStatus, setInterventionStatus] = useState(user.status === 'Critical Attention Needed' ? 'Under Review' : 'Monitoring');
+
+    // Logic: Professional assignment only allowed if Under Review OR Risk > 85
+    const canEscalate = interventionStatus === 'Under Review' || user.riskScore > 85;
 
     return (
         <div className="min-h-screen bg-slate-950 text-slate-100 font-sans p-6 md:p-8 selection:bg-indigo-500/30">
@@ -130,6 +135,71 @@ const AdminUserDetails = () => {
                                 <MetricBar label="Sleep Irregularity" value={user.metrics.sleep} icon={Moon} color="bg-indigo-500" />
                                 <MetricBar label="Screen Usage" value={user.metrics.screenTime} icon={Smartphone} color="bg-amber-500" />
                                 <MetricBar label="Isolation Index" value={user.metrics.isolation} icon={UsersIcon} color="bg-teal-500" />
+                            </div>
+                        </div>
+
+                        {/* Smart Escalation Panel */}
+                        <div className={`bg-slate-900 border ${interventionStatus === 'Escalated to Professional' ? 'border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.1)]' : 'border-slate-800'} rounded-2xl p-6 transition-all duration-300`}>
+                            <h3 className="text-slate-200 font-semibold mb-6 flex items-center gap-2">
+                                <ShieldAlert className={`w-5 h-5 ${interventionStatus === 'Escalated to Professional' ? 'text-red-500' : 'text-slate-500'}`} />
+                                Intervention Control Panel
+                            </h3>
+
+                            <div className="space-y-6">
+                                {/* Status Selector */}
+                                <div>
+                                    <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wide">Current Status</label>
+                                    <select
+                                        value={interventionStatus}
+                                        onChange={(e) => setInterventionStatus(e.target.value)}
+                                        className="w-full bg-slate-950 border border-slate-700 text-slate-200 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block p-2.5"
+                                    >
+                                        <option value="Monitoring">Monitoring (AI)</option>
+                                        <option value="Under Review">Under Review</option>
+                                        <option value="Escalated to Professional">Escalated to Professional</option>
+                                        <option value="Resolved">Resolved</option>
+                                    </select>
+                                </div>
+
+                                {/* Action Actions */}
+                                <div>
+                                    <button
+                                        onClick={() => setInterventionStatus('Escalated to Professional')}
+                                        disabled={!canEscalate}
+                                        className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg text-sm font-medium transition-all ${canEscalate
+                                            ? 'bg-red-500 hover:bg-red-600 text-white shadow-lg shadow-red-500/20'
+                                            : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
+                                            }`}
+                                        title={!canEscalate ? "Escalation only available for High Risk (>85) or Under Review cases" : ""}
+                                    >
+                                        <UserCheck className="w-4 h-4" />
+                                        Assign Professional
+                                    </button>
+                                    {!canEscalate && (
+                                        <p className="text-xs text-slate-500 mt-2 text-center">
+                                            Escalation available only after review or high-risk threshold.
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Feedback Messages */}
+                                {interventionStatus === 'Escalated to Professional' && (
+                                    <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-3 flex items-start gap-3">
+                                        <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
+                                        <p className="text-xs text-red-200">
+                                            Case escalated. Professional notification sent.
+                                        </p>
+                                    </div>
+                                )}
+
+                                {interventionStatus === 'Resolved' && (
+                                    <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-3 flex items-start gap-3">
+                                        <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                                        <p className="text-xs text-emerald-200">
+                                            Case marked as resolved. AI monitoring reduced.
+                                        </p>
+                                    </div>
+                                )}
                             </div>
                         </div>
 
