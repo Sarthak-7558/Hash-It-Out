@@ -94,16 +94,70 @@ const AdminUserDetails = () => {
                     <div className="lg:col-span-4 space-y-6">
 
                         {/* Risk Assessment Summary Card */}
-                        <div className="bg-gradient-to-br from-indigo-950/20 to-slate-900 border border-indigo-500/20 rounded-2xl p-6 shadow-lg relative overflow-hidden">
+                        {/* AI Risk Interpretation (Dynamic) */}
+                        <div className={`bg-slate-900 border-l-4 border-y border-r rounded-2xl p-6 relative overflow-hidden transition-all hover:shadow-lg ${user.riskScore > 85 ? 'border-l-red-500 border-slate-800 shadow-[0_0_15px_rgba(239,68,68,0.15)]' :
+                                user.riskScore > 65 ? 'border-l-amber-500 border-slate-800' :
+                                    'border-l-emerald-500 border-slate-800'
+                            }`}>
                             <div className="flex items-start gap-4 z-10 relative">
-                                <div className="p-2 bg-indigo-500/10 rounded-lg shrink-0">
-                                    <Brain className="w-6 h-6 text-indigo-400" />
+                                <div className={`p-2 rounded-lg shrink-0 ${user.riskScore > 85 ? 'bg-red-500/10' :
+                                        user.riskScore > 65 ? 'bg-amber-500/10' :
+                                            'bg-emerald-500/10'
+                                    }`}>
+                                    <Brain className={`w-6 h-6 ${user.riskScore > 85 ? 'text-red-400' :
+                                            user.riskScore > 65 ? 'text-amber-400' :
+                                                'text-emerald-400'
+                                        }`} />
                                 </div>
-                                <div>
-                                    <h3 className="text-indigo-100 font-semibold mb-2">AI Risk Assessment</h3>
-                                    <p className="text-slate-300 text-sm leading-relaxed">
-                                        {user.aiAnalysis}
-                                    </p>
+                                <div className="flex-1">
+                                    <h3 className={`font-semibold mb-2 ${user.riskScore > 85 ? 'text-red-100' :
+                                            user.riskScore > 65 ? 'text-amber-100' :
+                                                'text-emerald-100'
+                                        }`}>AI Risk Interpretation</h3>
+
+                                    <div className="text-slate-300 text-sm leading-relaxed space-y-2 mb-4">
+                                        {(() => {
+                                            const riskText = [];
+                                            // Dynamic Rule Engine
+                                            if (user.riskScore > 85) riskText.push("High probability of acute psychological distress detected.");
+                                            if (user.metrics.sleep > 80) riskText.push("Severe sleep disruption observed over recent period.");
+                                            if (user.metrics.sentiment > 80) riskText.push("Elevated stress markers detected in voice sentiment analysis.");
+                                            if (user.metrics.isolation > 75) riskText.push("Indicators of social withdrawal present.");
+                                            if (user.metrics.screenTime > 85) riskText.push("Excessive digital engagement pattern detected.");
+
+                                            // Fallback
+                                            if (riskText.length === 0) return "User currently under moderate monitoring. No severe behavioral spikes detected.";
+
+                                            return riskText.join(" ");
+                                        })()}
+                                    </div>
+
+                                    {/* Action & Confidence */}
+                                    <div className="bg-slate-950/50 rounded-lg p-3 border border-slate-800/50">
+                                        <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Recommended Action</p>
+                                        <p className="text-sm text-slate-200 mb-2">
+                                            {user.riskScore > 85 ? "Immediate administrative review and structured follow-up within 48 hours." :
+                                                user.riskScore > 65 ? "Continue monitoring with scheduled AI check-ins." :
+                                                    "No urgent intervention required. Maintain periodic monitoring."}
+                                        </p>
+
+                                        <div className="flex justify-end border-t border-slate-800/50 pt-2 mt-2">
+                                            <span className="text-xs text-slate-500 font-mono">
+                                                Model Confidence: {(() => {
+                                                    const highSignals = [
+                                                        user.metrics.sleep > 75,
+                                                        user.metrics.sentiment > 75,
+                                                        user.metrics.isolation > 75,
+                                                        user.metrics.screenTime > 75
+                                                    ].filter(Boolean).length;
+
+                                                    if (highSignals >= 3) return "90%";
+                                                    if (highSignals === 2) return "80%";
+                                                    return "70%";
+                                                })()}
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
