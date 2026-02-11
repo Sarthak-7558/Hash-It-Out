@@ -1,6 +1,12 @@
 
 import { Users, AlertTriangle, Activity, Brain } from 'lucide-react';
 
+// Dynamic Risk Score Calculation
+// Formula: Voice (40%) + Sleep (25%) + Screen (20%) + Isolation (15%)
+export const calculateRiskScore = (voice, sleep, screen, isolation) => {
+    return Math.round((voice * 0.4) + (sleep * 0.25) + (screen * 0.2) + (isolation * 0.15));
+};
+
 export const dashboardStats = [
     {
         title: 'Total Users',
@@ -14,7 +20,7 @@ export const dashboardStats = [
         value: '45',
         trend: '+2.4%',
         icon: AlertTriangle,
-        trendUp: false, // indicating increase in high risk is bad/warning, or just direction. Usually red if bad.
+        trendUp: false,
     },
     {
         title: 'AI Interventions',
@@ -37,7 +43,8 @@ export const riskMonitoringData = [
         id: 'USR-2024-001',
         age: 21,
         affiliation: 'University of Tech',
-        riskScore: 92,
+        metrics: { voice: 90, sleep: 95, screen: 95, isolation: 85 },
+        get riskScore() { return calculateRiskScore(this.metrics.voice, this.metrics.sleep, this.metrics.screen, this.metrics.isolation) },
         riskLevel: 'High',
         lastCheckIn: '2 hours ago',
     },
@@ -45,7 +52,8 @@ export const riskMonitoringData = [
         id: 'USR-2024-002',
         age: 19,
         affiliation: 'City College',
-        riskScore: 88,
+        metrics: { voice: 85, sleep: 90, screen: 90, isolation: 80 },
+        get riskScore() { return calculateRiskScore(this.metrics.voice, this.metrics.sleep, this.metrics.screen, this.metrics.isolation) },
         riskLevel: 'High',
         lastCheckIn: '5 hours ago',
     },
@@ -53,7 +61,8 @@ export const riskMonitoringData = [
         id: 'USR-2024-003',
         age: 22,
         affiliation: 'Workplace',
-        riskScore: 65,
+        metrics: { voice: 60, sleep: 70, screen: 60, isolation: 70 },
+        get riskScore() { return calculateRiskScore(this.metrics.voice, this.metrics.sleep, this.metrics.screen, this.metrics.isolation) },
         riskLevel: 'Medium',
         lastCheckIn: '1 day ago',
     },
@@ -61,7 +70,8 @@ export const riskMonitoringData = [
         id: 'USR-2024-004',
         age: 20,
         affiliation: 'Community Group',
-        riskScore: 45,
+        metrics: { voice: 40, sleep: 50, screen: 40, isolation: 50 },
+        get riskScore() { return calculateRiskScore(this.metrics.voice, this.metrics.sleep, this.metrics.screen, this.metrics.isolation) },
         riskLevel: 'Low',
         lastCheckIn: '2 days ago',
     },
@@ -69,7 +79,8 @@ export const riskMonitoringData = [
         id: 'USR-2024-005',
         age: 23,
         affiliation: 'Individual',
-        riskScore: 78,
+        metrics: { voice: 80, sleep: 80, screen: 70, isolation: 70 },
+        get riskScore() { return calculateRiskScore(this.metrics.voice, this.metrics.sleep, this.metrics.screen, this.metrics.isolation) },
         riskLevel: 'Medium',
         lastCheckIn: '4 hours ago',
     },
@@ -77,7 +88,8 @@ export const riskMonitoringData = [
         id: 'USR-2024-006',
         age: 18,
         affiliation: 'City College',
-        riskScore: 32,
+        metrics: { voice: 30, sleep: 30, screen: 30, isolation: 40 },
+        get riskScore() { return calculateRiskScore(this.metrics.voice, this.metrics.sleep, this.metrics.screen, this.metrics.isolation) },
         riskLevel: 'Low',
         lastCheckIn: '1 week ago',
     },
@@ -94,9 +106,9 @@ export const riskTrendData = [
 ];
 
 export const riskDistributionData = [
-    { name: 'Low Risk', value: 65, color: '#10b981' }, // emerald-500
-    { name: 'Medium Risk', value: 25, color: '#f59e0b' }, // amber-500
-    { name: 'High Risk', value: 10, color: '#ef4444' }, // red-500
+    { name: 'Low Risk', value: 65, color: '#10b981' },
+    { name: 'Medium Risk', value: 25, color: '#f59e0b' },
+    { name: 'High Risk', value: 10, color: '#ef4444' },
 ];
 
 export const userDetailsData = {
@@ -105,18 +117,20 @@ export const userDetailsData = {
         name: 'Alex Johnson',
         age: 21,
         affiliation: 'University of Tech',
-        riskScore: 92,
         riskLevel: 'High',
         status: 'Critical Attention Needed',
         lastCheckIn: '2 hours ago',
         aiAnalysis: 'User exhibits escalating anxiety markers in voice modulation and drastic reduction in sleep duration. High probability of academic burnout.',
         stressContext: 'Academic Pressure',
         metrics: {
-            sentiment: 35, // Low sentiment
-            sleep: 85, // High irregularity
-            screenTime: 78, // High usage
-            isolation: 62, // Moderate isolation
+            sentiment: 90, // Mapped to 'Voice' risk
+            sleep: 85,
+            screenTime: 78,
+            isolation: 62,
+            get voice() { return this.sentiment }, // Alias for calculation
+            get screen() { return this.screenTime } // Alias for calculation
         },
+        get riskScore() { return calculateRiskScore(this.metrics.sentiment, this.metrics.sleep, this.metrics.screenTime, this.metrics.isolation) },
         interventionLog: [
             { date: '2024-02-10', type: 'AI Chat', notes: 'Detecting signs of severe anxiety. Suggested breathing exercises.' },
             { date: '2024-02-08', type: 'Alert', notes: 'Sleep pattern disrupted for 3 consecutive days.' },
@@ -128,31 +142,30 @@ export const userDetailsData = {
         name: 'Sarah Smith',
         age: 19,
         affiliation: 'City College',
-        riskScore: 88,
         riskLevel: 'High',
         status: 'Monitoring Required',
         lastCheckIn: '5 hours ago',
         aiAnalysis: 'Consistent social withdrawal observed combined with negative sentiment in journal entries.',
         stressContext: 'Social Isolation',
         metrics: {
-            sentiment: 42,
-            sleep: 70,
-            screenTime: 65,
-            isolation: 55,
+            sentiment: 85, // Adjusted to match high risk
+            sleep: 90,
+            screenTime: 90,
+            isolation: 80,
         },
+        get riskScore() { return calculateRiskScore(this.metrics.sentiment, this.metrics.sleep, this.metrics.screenTime, this.metrics.isolation) },
         interventionLog: [
             { date: '2024-02-09', type: 'AI Chat', notes: 'User reported feeling overwhelmed with exams.' },
             { date: '2024-02-07', type: 'System', notes: 'Missed scheduled check-in.' },
         ]
     },
-    // Default fallback for others
     'default': {
         id: 'UNKNOWN',
         name: 'Unknown User',
         riskLevel: 'Low',
         status: 'Stable',
-        riskScore: 20,
-        metrics: { sentiment: 80, sleep: 20, screenTime: 30, isolation: 10 },
+        metrics: { sentiment: 20, sleep: 20, screenTime: 30, isolation: 10 },
+        get riskScore() { return calculateRiskScore(this.metrics.sentiment, this.metrics.sleep, this.metrics.screenTime, this.metrics.isolation) },
         interventionLog: []
     }
 };
