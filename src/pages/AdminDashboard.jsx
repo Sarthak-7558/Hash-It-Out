@@ -5,7 +5,8 @@ import StatCard from '../components/StatCard';
 import RiskTable from '../components/RiskTable';
 import RiskTrendChart from '../components/RiskTrendChart';
 import RiskDistributionCard from '../components/RiskDistributionCard';
-import { dashboardStats, riskMonitoringData, riskTrendData, riskDistributionData } from '../lib/mockData';
+import CriticalAlerts from '../components/CriticalAlerts';
+import { dashboardStats, riskMonitoringData, riskTrendData, riskDistributionData, criticalAlertsData } from '../lib/mockData';
 import { ChevronDown, Calendar } from 'lucide-react';
 
 const AdminDashboard = () => {
@@ -32,6 +33,9 @@ const AdminDashboard = () => {
                         {/* Dropdown placeholder - would implement actual state logic here */}
                     </div>
                 </div>
+
+                {/* Critical Alerts Section */}
+                <CriticalAlerts data={criticalAlertsData} />
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

@@ -150,3 +150,13 @@ export const userDetailsData = {
         interventionLog: []
     }
 };
+
+export const criticalAlertsData = {
+    totalHighRisk: 12,
+    escalationsToday: 3,
+    criticalUsers: [
+        { id: 'USR-2024-001', name: 'Alex Johnson', riskScore: 92, issue: 'Severe Anxiety & Isolation', time: '10m ago' },
+        { id: 'USR-2024-045', name: 'Mike Chen', riskScore: 89, issue: 'Self-harm Risk (Detected)', time: '45m ago' },
+        { id: 'USR-2024-089', name: 'Lisa Ray', riskScore: 85, issue: 'Panic Attack Reporting', time: '2h ago' },
+    ]
+};
