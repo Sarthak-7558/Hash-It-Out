@@ -98,3 +98,55 @@ export const riskDistributionData = [
     { name: 'Medium Risk', value: 25, color: '#f59e0b' }, // amber-500
     { name: 'High Risk', value: 10, color: '#ef4444' }, // red-500
 ];
+
+export const userDetailsData = {
+    'USR-2024-001': {
+        id: 'USR-2024-001',
+        name: 'Alex Johnson',
+        age: 21,
+        affiliation: 'University of Tech',
+        riskScore: 92,
+        riskLevel: 'High',
+        status: 'Critical Attention Needed',
+        lastCheckIn: '2 hours ago',
+        metrics: {
+            sentiment: 35, // Low sentiment
+            sleep: 85, // High irregularity
+            screenTime: 78, // High usage
+            isolation: 62, // Moderate isolation
+        },
+        interventionLog: [
+            { date: '2024-02-10', type: 'AI Chat', notes: 'Detecting signs of severe anxiety. Suggested breathing exercises.' },
+            { date: '2024-02-08', type: 'Alert', notes: 'Sleep pattern disrupted for 3 consecutive days.' },
+        ]
+    },
+    'USR-2024-002': {
+        id: 'USR-2024-002',
+        name: 'Sarah Smith',
+        age: 19,
+        affiliation: 'City College',
+        riskScore: 88,
+        riskLevel: 'High',
+        status: 'Monitoring Required',
+        lastCheckIn: '5 hours ago',
+        metrics: {
+            sentiment: 42,
+            sleep: 70,
+            screenTime: 65,
+            isolation: 55,
+        },
+        interventionLog: [
+            { date: '2024-02-09', type: 'AI Chat', notes: 'User reported feeling overwhelmed with exams.' },
+        ]
+    },
+    // Default fallback for others
+    'default': {
+        id: 'UNKNOWN',
+        name: 'Unknown User',
+        riskLevel: 'Low',
+        status: 'Stable',
+        riskScore: 20,
+        metrics: { sentiment: 80, sleep: 20, screenTime: 30, isolation: 10 },
+        interventionLog: []
+    }
+};

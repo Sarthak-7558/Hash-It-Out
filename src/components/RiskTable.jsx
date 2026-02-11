@@ -3,7 +3,11 @@ import React from 'react';
 import RiskBadge from './RiskBadge';
 import { Eye } from 'lucide-react';
 
+import { useNavigate } from 'react-router-dom';
+
 const RiskTable = ({ data }) => {
+    const navigate = useNavigate();
+
     return (
         <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col h-full">
             <div className="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-900/50 backdrop-blur-sm sticky top-0 z-10">
@@ -27,7 +31,11 @@ const RiskTable = ({ data }) => {
                     </thead>
                     <tbody className="divide-y divide-slate-800/50">
                         {data.map((user) => (
-                            <tr key={user.id} className="group hover:bg-slate-800/40 transition-all duration-200">
+                            <tr
+                                key={user.id}
+                                onClick={() => navigate(`/app/admin-user/${user.id}`)}
+                                className="group hover:bg-slate-800/40 transition-all duration-200 cursor-pointer"
+                            >
                                 <td className="px-6 py-4 text-sm text-slate-300 font-medium group-hover:text-white">{user.id}</td>
                                 <td className="px-6 py-4 text-sm text-slate-400">{user.age}</td>
                                 <td className="px-6 py-4 text-sm text-slate-400">{user.affiliation}</td>
@@ -37,7 +45,13 @@ const RiskTable = ({ data }) => {
                                 </td>
                                 <td className="px-6 py-4 text-sm text-slate-400">{user.lastCheckIn}</td>
                                 <td className="px-6 py-4 text-right">
-                                    <button className="p-2 hover:bg-slate-700/50 rounded-lg text-slate-400 hover:text-indigo-400 transition-all transform hover:scale-110">
+                                    <button
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            navigate(`/app/admin-user/${user.id}`);
+                                        }}
+                                        className="p-2 hover:bg-slate-700/50 rounded-lg text-slate-400 hover:text-indigo-400 transition-all transform hover:scale-110"
+                                    >
                                         <Eye className="w-4 h-4" />
                                     </button>
                                 </td>
