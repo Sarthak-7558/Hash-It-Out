@@ -270,3 +270,48 @@ export const systemActivityLogs = [
         status: 'Status Updated'
     }
 ];
+
+export const timeRangeData = {
+    'Last 7 Days': {
+        trend: riskTrendData,
+        stats: dashboardStats,
+        distribution: riskDistributionData
+    },
+    'Last 30 Days': {
+        trend: [
+            { day: 'Week 1', value: 48 },
+            { day: 'Week 2', value: 55 },
+            { day: 'Week 3', value: 52 },
+            { day: 'Week 4', value: 68 },
+        ],
+        stats: [
+            { title: 'Total Users', value: '2,610', trend: '+8.2%', icon: Users, trendUp: true },
+            { title: 'High Risk Users', value: '52', trend: '+1.5%', icon: AlertTriangle, trendUp: false },
+            { title: 'AI Interventions', icon: Brain, value: '142', trend: '+12.4%', trendUp: true },
+            { title: 'Avg Mood Score', icon: Activity, value: '7.1', trend: '-0.2%', trendUp: false },
+        ],
+        distribution: [
+            { name: 'Low Risk', value: 62, color: '#10b981' },
+            { name: 'Medium Risk', value: 28, color: '#f59e0b' },
+            { name: 'High Risk', value: 10, color: '#ef4444' },
+        ]
+    },
+    'Last 3 Months': {
+        trend: [
+            { day: 'Nov', value: 42 },
+            { day: 'Dec', value: 58 },
+            { day: 'Jan', value: 64 },
+        ],
+        stats: [
+            { title: 'Total Users', value: '2,850', trend: '+15.4%', icon: Users, trendUp: true },
+            { title: 'High Risk Users', value: '48', trend: '-4.2%', icon: AlertTriangle, trendUp: true },
+            { title: 'AI Interventions', icon: Brain, value: '380', trend: '+22.1%', trendUp: true },
+            { title: 'Avg Mood Score', icon: Activity, value: '7.4', trend: '+1.5%', trendUp: true },
+        ],
+        distribution: [
+            { name: 'Low Risk', value: 70, color: '#10b981' },
+            { name: 'Medium Risk', value: 22, color: '#f59e0b' },
+            { name: 'High Risk', value: 8, color: '#ef4444' },
+        ]
+    }
+};

@@ -1,16 +1,27 @@
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import TopNavbar from '../components/TopNavbar';
 import StatCard from '../components/StatCard';
 import RiskTable from '../components/RiskTable';
 import RiskTrendChart from '../components/RiskTrendChart';
 import RiskDistributionCard from '../components/RiskDistributionCard';
 import CriticalAlerts from '../components/CriticalAlerts';
-import { dashboardStats, riskMonitoringData, riskTrendData, riskDistributionData, criticalAlertsData } from '../lib/mockData';
+import {
+    dashboardStats,
+    riskMonitoringData,
+    riskTrendData,
+    riskDistributionData,
+    criticalAlertsData,
+    timeRangeData
+} from '../lib/mockData';
 import { ChevronDown, Calendar } from 'lucide-react';
 
 const AdminDashboard = () => {
     const [timeRange, setTimeRange] = useState('Last 7 Days');
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+    // Dynamic data selector
+    const activeData = useMemo(() => timeRangeData[timeRange], [timeRange]);
 
     // System Health Logic
     const systemHealth = React.useMemo(() => {
@@ -71,13 +82,39 @@ const AdminDashboard = () => {
                         </div>
                     </div>
 
-                    <div className="relative group">
-                        <button className="flex items-center gap-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 px-4 py-2 rounded-lg transition-all shadow-sm group-hover:shadow-md">
+                    <div className="relative">
+                        <button
+                            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                            className="flex items-center gap-2 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 px-4 py-2 rounded-lg transition-all shadow-sm active:scale-95"
+                        >
                             <Calendar className="w-4 h-4 text-indigo-400" />
                             <span className="text-sm font-medium">{timeRange}</span>
-                            <ChevronDown className="w-4 h-4 text-slate-500" />
+                            <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
                         </button>
-                        {/* Dropdown placeholder - would implement actual state logic here */}
+
+                        {isDropdownOpen && (
+                            <>
+                                <div
+                                    className="fixed inset-0 z-10"
+                                    onClick={() => setIsDropdownOpen(false)}
+                                />
+                                <div className="absolute right-0 mt-2 w-48 bg-slate-900 border border-slate-800 rounded-xl shadow-2xl z-20 py-2 animate-in fade-in zoom-in duration-200 origin-top-right">
+                                    {['Last 7 Days', 'Last 30 Days', 'Last 3 Months'].map((range) => (
+                                        <button
+                                            key={range}
+                                            onClick={() => {
+                                                setTimeRange(range);
+                                                setIsDropdownOpen(false);
+                                            }}
+                                            className={`w-full text-left px-4 py-2 text-sm transition-colors hover:bg-slate-800 ${timeRange === range ? 'text-indigo-400 font-semibold bg-slate-800/50' : 'text-slate-400'
+                                                }`}
+                                        >
+                                            {range}
+                                        </button>
+                                    ))}
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
 
@@ -86,7 +123,7 @@ const AdminDashboard = () => {
 
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {dashboardStats.map((stat, index) => (
+                    {activeData.stats.map((stat, index) => (
                         <StatCard
                             key={index}
                             title={stat.title}
@@ -101,10 +138,10 @@ const AdminDashboard = () => {
                 {/* Analytics Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[400px]">
                     <div className="lg:col-span-2 h-full">
-                        <RiskTrendChart data={riskTrendData} />
+                        <RiskTrendChart data={activeData.trend} />
                     </div>
                     <div className="lg:col-span-1 h-full">
-                        <RiskDistributionCard data={riskDistributionData} />
+                        <RiskDistributionCard data={activeData.distribution} />
                     </div>
                 </div>
 
