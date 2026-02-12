@@ -1,13 +1,13 @@
-
-import React, { useState,useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Filter, ChevronDown, Eye, Users } from 'lucide-react';
 import RiskBadge from '../components/RiskBadge';
 import LoadingState from '../components/ui/LoadingState';
 import EmptyState from '../components/ui/EmptyState';
-import { riskMonitoringData, userDetailsData } from '../lib/mockData';
+import { useAdminData } from '../context/AdminDataContext';
 
 const AdminUsers = () => {
+    const { users } = useAdminData();
     const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState('');
     const [riskFilter, setRiskFilter] = useState('All');
@@ -18,17 +18,11 @@ const AdminUsers = () => {
         return () => clearTimeout(timer);
     }, []);
 
-    // Merge data to get names
-    const users = riskMonitoringData.map(user => ({
-        ...user,
-        name: userDetailsData[user.id]?.name || `User ${user.id.split('-')[2]}`
-    }));
-
     // Filter Logic
     const filteredUsers = users.filter(user => {
         const matchesSearch =
-            user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-            user.id.toLowerCase().includes(searchTerm.toLowerCase());
+            (user.name?.toLowerCase() || '').includes(searchTerm.toLowerCase()) ||
+            (user.id?.toLowerCase() || '').includes(searchTerm.toLowerCase());
 
         const matchesRisk = riskFilter === 'All' ? true : user.riskLevel === riskFilter;
 

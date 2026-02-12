@@ -6,17 +6,16 @@ import RiskTrendChart from '../components/RiskTrendChart';
 import RiskDistributionCard from '../components/RiskDistributionCard';
 import CriticalAlerts from '../components/CriticalAlerts';
 import LoadingState from '../components/ui/LoadingState';
+import { useAdminData } from '../context/AdminDataContext';
 import {
-    dashboardStats,
-    riskMonitoringData,
-    riskTrendData,
-    riskDistributionData,
-    criticalAlertsData,
     timeRangeData
 } from '../lib/mockData';
-import { ChevronDown, Calendar } from 'lucide-react';
+import { ChevronDown, Calendar, Users, AlertCircle, Shield } from 'lucide-react';
 
 const AdminDashboard = () => {
+    const { users, logs, alerts, getDashboardStats } = useAdminData();
+    const statsFromContext = getDashboardStats();
+
     const [timeRange, setTimeRange] = useState('Last 7 Days');
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
@@ -26,102 +25,43 @@ const AdminDashboard = () => {
         return () => clearTimeout(timer);
     }, []);
 
-    // Simulation State
-    const [monitoredUsers, setMonitoredUsers] = useState(riskMonitoringData);
-    const [alerts, setAlerts] = useState(criticalAlertsData);
-    const [logs, setLogs] = useState([]); // Local simulated logs for this session
-
-    // Dynamic data selector (uses simulated users for stats calculation)
+    // Memoized active data for trend charts
     const activeData = useMemo(() => timeRangeData[timeRange], [timeRange]);
 
-    // Simulation Loop
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setMonitoredUsers(currentUsers => {
-                const randomIndex = Math.floor(Math.random() * currentUsers.length);
-                const user = { ...currentUsers[randomIndex] };
-
-                // Random drift ±2 to ±5
-                const drift = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 4) + 2);
-                const oldScore = user.riskScore;
-                user.riskScore = Math.max(0, Math.min(100, user.riskScore + drift));
-
-                // Update Risk Level
-                user.riskLevel = user.riskScore > 85 ? 'High' : user.riskScore > 65 ? 'Medium' : 'Low';
-
-                // Log generation on threshold crossing
-                if (oldScore <= 85 && user.riskScore > 85) {
-                    const newLog = {
-                        id: `SIM-${Date.now()}`,
-                        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                        actionType: 'Escalation',
-                        userId: user.id,
-                        triggerReason: 'Significant risk score elevation detected via behavioral drift.',
-                        performedBy: 'AI Monitor',
-                        status: 'Alert Sent'
-                    };
-                    setLogs(prev => [newLog, ...prev]);
-
-                    // Increment alert count for UI consistency
-                    setAlerts(prev => ({ ...prev, totalHighRisk: prev.totalHighRisk + 1 }));
-                } else if (oldScore <= 65 && user.riskScore > 65) {
-                    const newLog = {
-                        id: `SIM-${Date.now()}`,
-                        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                        actionType: 'AI Action',
-                        userId: user.id,
-                        triggerReason: 'User transitioned to Medium Risk; initiating periodic check-in.',
-                        performedBy: 'AI Assistant',
-                        status: 'Notification Sent'
-                    };
-                    setLogs(prev => [newLog, ...prev]);
-                }
-
-                const newList = [...currentUsers];
-                newList[randomIndex] = user;
-                return newList;
-            });
-        }, 10000);
-
-        return () => clearInterval(interval);
-    }, []);
-
-    // System Health Logic (Updated to use monitoredUsers)
+    // System Health Logic (Updated to use users from context)
     const systemHealth = React.useMemo(() => {
-        const highRiskUsers = monitoredUsers.filter(u => u.riskScore > 85).length;
-        const totalUsers = monitoredUsers.length;
-        const highRiskPercentage = (highRiskUsers / totalUsers) * 100;
+        const highRiskUsers = users.filter(u => u.riskScore > 85).length;
+        const totalUsers = users.length;
         const escalations = alerts.escalationsToday;
 
-        if (highRiskPercentage > 30 || escalations > 5) {
-            return {
-                label: 'High Alert Mode',
-                color: 'text-red-400',
-                bg: 'bg-red-500/10',
-                border: 'border-red-500/20',
-                dot: 'bg-red-500',
-                glow: 'shadow-[0_0_15px_rgba(239,68,68,0.4)]'
-            };
-        }
-        if (highRiskPercentage >= 15 || escalations >= 3) {
-            return {
-                label: 'Elevated Risk Activity',
-                color: 'text-amber-400',
-                bg: 'bg-amber-500/10',
-                border: 'border-amber-500/20',
-                dot: 'bg-amber-500',
-                glow: 'shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-            };
-        }
+        if (highRiskUsers / totalUsers > 0.15 || escalations > 10) return {
+            status: 'High Alert',
+            color: 'text-red-500',
+            bg: 'bg-red-500/10',
+            border: 'border-red-500/20',
+            dot: 'bg-red-500',
+            glow: 'shadow-[0_0_15px_rgba(239,68,68,0.4)]',
+            description: 'Immediate clinical review required for multiple critical cases.'
+        };
+        if (highRiskUsers / totalUsers > 0.05) return {
+            status: 'Elevated Risk',
+            color: 'text-amber-500',
+            bg: 'bg-amber-500/10',
+            border: 'border-amber-500/20',
+            dot: 'bg-amber-500',
+            glow: 'shadow-[0_0_15px_rgba(245,158,11,0.4)]',
+            description: 'System-wide stress markers trending above baseline.'
+        };
         return {
-            label: 'Stable',
-            color: 'text-emerald-400',
+            status: 'Stable',
+            color: 'text-emerald-500',
             bg: 'bg-emerald-500/10',
             border: 'border-emerald-500/20',
             dot: 'bg-emerald-500',
-            glow: 'shadow-[0_0_15px_rgba(16,185,129,0.4)]'
+            glow: 'shadow-[0_0_15px_rgba(16,185,129,0.4)]',
+            description: 'Global heuristic patterns within expected psychological safety bounds.'
         };
-    }, []);
+    }, [users, alerts]);
 
     if (isLoading) {
         return (
@@ -146,7 +86,7 @@ const AdminDashboard = () => {
                         <div className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border ${systemHealth.bg} ${systemHealth.border} ${systemHealth.glow} transition-all duration-500 mb-1 w-fit`}>
                             <div className={`w-2 h-2 rounded-full ${systemHealth.dot} animate-pulse`} />
                             <span className={`text-sm font-semibold ${systemHealth.color}`}>
-                                System Status: {systemHealth.label}
+                                System Status: {systemHealth.status}
                             </span>
                         </div>
                     </div>
@@ -187,33 +127,40 @@ const AdminDashboard = () => {
                     </div>
                 </div>
 
-                {/* Critical Alerts Section */}
-                <CriticalAlerts data={alerts} />
-
                 {/* Stats Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {activeData.stats.map((stat, index) => {
-                        // Dynamic value injector for live stats
-                        let liveValue = stat.value;
-                        if (stat.title === 'High Risk Users') {
-                            liveValue = monitoredUsers.filter(u => u.riskScore > 85).length.toString();
-                        } else if (stat.title === 'Avg Risk Score') {
-                            const avg = Math.round(monitoredUsers.reduce((acc, u) => acc + u.riskScore, 0) / monitoredUsers.length);
-                            liveValue = avg.toString();
-                        }
-
-                        return (
-                            <StatCard
-                                key={index}
-                                title={stat.title}
-                                value={liveValue}
-                                trend={stat.trend}
-                                icon={stat.icon}
-                                trendUp={stat.trendUp}
-                            />
-                        );
-                    })}
+                    <StatCard
+                        title="Total Monitored"
+                        value={statsFromContext.totalUsers}
+                        icon={Users}
+                        trend="+2.1%"
+                        trendUp={true}
+                    />
+                    <StatCard
+                        title="High Risk Users"
+                        value={statsFromContext.highRiskCount}
+                        icon={AlertCircle}
+                        trend="+3"
+                        trendUp={false}
+                    />
+                    <StatCard
+                        title="Avg Risk Score"
+                        value={statsFromContext.avgScore}
+                        icon={Shield}
+                        trend="-1.2%"
+                        trendUp={true}
+                    />
+                    <StatCard
+                        title="Escalations Today"
+                        value={alerts.escalationsToday}
+                        icon={AlertCircle}
+                        trend="+1"
+                        trendUp={true}
+                    />
                 </div>
+
+                {/* Critical Alerts Section */}
+                <CriticalAlerts data={alerts} />
 
                 {/* Analytics Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[400px]">
@@ -222,17 +169,16 @@ const AdminDashboard = () => {
                     </div>
                     <div className="lg:col-span-1 h-full">
                         <RiskDistributionCard data={(() => {
-                            const counts = monitoredUsers.reduce((acc, user) => {
-                                const level = user.riskScore > 85 ? 'High Risk' : user.riskScore > 65 ? 'Medium Risk' : 'Low Risk';
+                            const counts = users.reduce((acc, user) => {
+                                const level = user.riskLevel;
                                 acc[level] = (acc[level] || 0) + 1;
                                 return acc;
                             }, {});
-
-                            const total = monitoredUsers.length;
+                            const total = users.length;
                             return [
-                                { name: 'Low Risk', value: Math.round(((counts['Low Risk'] || 0) / total) * 100), color: '#10b981' },
-                                { name: 'Medium Risk', value: Math.round(((counts['Medium Risk'] || 0) / total) * 100), color: '#f59e0b' },
-                                { name: 'High Risk', value: Math.round(((counts['High Risk'] || 0) / total) * 100), color: '#ef4444' }
+                                { name: 'Low Risk', value: Math.round(((counts['Low'] || 0) / total) * 100), color: '#10b981' },
+                                { name: 'Medium Risk', value: Math.round(((counts['Medium'] || 0) / total) * 100), color: '#f59e0b' },
+                                { name: 'High Risk', value: Math.round(((counts['High'] || 0) / total) * 100), color: '#ef4444' },
                             ];
                         })()} />
                     </div>
@@ -240,7 +186,7 @@ const AdminDashboard = () => {
 
                 {/* Risk Monitoring Section */}
                 <div className="space-y-4">
-                    <RiskTable data={monitoredUsers} />
+                    <RiskTable data={users} />
                 </div>
             </main>
         </div>

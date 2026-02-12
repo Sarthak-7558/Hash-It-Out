@@ -1,9 +1,9 @@
 
-import React, { useState, useMemo, useEffect} from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Filter, Clock, User, Shield, AlertCircle, CheckCircle, ClipboardList } from 'lucide-react';
 import LoadingState from '../components/ui/LoadingState';
 import EmptyState from '../components/ui/EmptyState';
-import { systemActivityLogs } from '../lib/mockData';
+import { useAdminData } from '../context/AdminDataContext';
 
 const LogBadge = ({ type }) => {
     const styles = {
@@ -23,6 +23,7 @@ const LogBadge = ({ type }) => {
 };
 
 const AdminLogs = () => {
+    const { logs } = useAdminData();
     const [searchTerm, setSearchTerm] = useState('');
     const [filterType, setFilterType] = useState('All');
     const [isLoading, setIsLoading] = useState(true);
@@ -33,7 +34,7 @@ const AdminLogs = () => {
     }, []);
 
     const filteredLogs = useMemo(() => {
-        return systemActivityLogs.filter((log) => {
+        return logs.filter((log) => {
             const matchesSearch = log.userId.toLowerCase().includes(searchTerm.toLowerCase());
             const matchesFilter = filterType === 'All' ||
                 (filterType === 'AI Actions' && log.performedBy.includes('AI')) ||
@@ -43,7 +44,7 @@ const AdminLogs = () => {
 
             return matchesSearch && matchesFilter;
         });
-    }, [searchTerm, filterType]);
+    }, [searchTerm, filterType, logs]);
 
     if (isLoading) {
         return (
