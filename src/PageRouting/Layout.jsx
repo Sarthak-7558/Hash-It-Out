@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import AppSidebar from "@/components/app-sidebar";
+import TopNavbar from "@/components/TopNavbar";
 
 export default function Layout() {
   return (
@@ -9,7 +10,8 @@ export default function Layout() {
         <AppSidebar className="fixed h-full" />
 
         {/* Main content */}
-        <main className="flex-1 flex flex-col overflow-auto">
+        <main className="flex-1 flex flex-col overflow-auto relative">
+          <TopNavbar />
           <SidebarTrigger className="md:hidden" />
 
           {/* Right content area — rounded inner panel */}

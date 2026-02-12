@@ -1,6 +1,5 @@
 
 import React, { useState, useMemo } from 'react';
-import TopNavbar from '../components/TopNavbar';
 import StatCard from '../components/StatCard';
 import RiskTable from '../components/RiskTable';
 import RiskTrendChart from '../components/RiskTrendChart';
@@ -62,8 +61,6 @@ const AdminDashboard = () => {
 
     return (
         <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30">
-            <TopNavbar />
-
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">

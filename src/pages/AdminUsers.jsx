@@ -2,7 +2,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, Filter, ChevronDown, Eye } from 'lucide-react';
-import TopNavbar from '../components/TopNavbar';
 import RiskBadge from '../components/RiskBadge';
 import { riskMonitoringData, userDetailsData } from '../lib/mockData';
 
@@ -34,8 +33,6 @@ const AdminUsers = () => {
 
     return (
         <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30">
-            <TopNavbar />
-
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
