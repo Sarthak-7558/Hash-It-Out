@@ -53,6 +53,8 @@ import AdminDashboard from '@/pages/AdminDashboard'
 import AdminUserDetails from '@/pages/AdminUserDetails'
 import AdminCriticalCases from '@/pages/AdminCriticalCases'
 import AdminUsers from '@/pages/AdminUsers'
+import AdminAnalytics from '@/pages/AdminAnalytics'
+import AdminLogs from '@/pages/AdminLogs'
 
 // 🔹 (Optional: keep these if still needed)
 import Subjects from '@/pages/subjects'
@@ -78,6 +80,8 @@ function Routings() {
           <Route path="admin-users" element={<AdminUsers />} />
           <Route path="admin-user/:id" element={<AdminUserDetails />} />
           <Route path="admin-critical" element={<AdminCriticalCases />} />
+          <Route path="admin-analytics" element={<AdminAnalytics />} />
+          <Route path="admin-logs" element={<AdminLogs />} />
 
           {/* Optional old student routes (remove later if not needed) */}
           <Route path="subject" element={<Subjects />} />

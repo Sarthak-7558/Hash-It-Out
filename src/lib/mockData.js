@@ -170,6 +170,7 @@ export const userDetailsData = {
     }
 };
 
+
 export const criticalAlertsData = {
     totalHighRisk: 12,
     escalationsToday: 3,
@@ -179,3 +180,93 @@ export const criticalAlertsData = {
         { id: 'USR-2024-089', name: 'Lisa Ray', riskScore: 85, issue: 'Panic Attack Reporting', time: '2h ago' },
     ]
 };
+
+// Analytics Specific Data
+export const analyticsGlobalRiskTrend = [
+    { month: 'Sep', value: 42 },
+    { month: 'Oct', value: 48 },
+    { month: 'Nov', value: 55 },
+    { month: 'Dec', value: 62 },
+    { month: 'Jan', value: 58 },
+    { month: 'Feb', value: 65 },
+];
+
+export const affiliationRiskData = [
+    { name: 'University', score: 78, color: '#6366f1' },
+    { name: 'Workplace', score: 62, color: '#8b5cf6' },
+    { name: 'Individual', score: 45, color: '#ec4899' },
+    { name: 'Community', score: 52, color: '#f43f5e' },
+];
+
+export const signalContributionData = [
+    { name: 'Voice', value: 40, color: '#2dd4bf' },
+    { name: 'Sleep', value: 25, color: '#3b82f6' },
+    { name: 'Screen', value: 20, color: '#f59e0b' },
+    { name: 'Isolation', value: 15, color: '#ef4444' },
+];
+
+export const systemActivityLogs = [
+    {
+        id: 'LOG-001',
+        timestamp: '2024-02-12 14:30:22',
+        actionType: 'Escalation',
+        userId: 'USR-2024-001',
+        triggerReason: 'Sudden drop in sleep duration (3h) and high voice anxiety markers.',
+        performedBy: 'AI System',
+        status: 'Triggered'
+    },
+    {
+        id: 'LOG-002',
+        timestamp: '2024-02-12 15:15:45',
+        actionType: 'AI Action',
+        userId: 'USR-2024-005',
+        triggerReason: 'Evening check-in sentiment analysis score < 30%.',
+        performedBy: 'AI System',
+        status: 'AI Intervention Triggered'
+    },
+    {
+        id: 'LOG-003',
+        timestamp: '2024-02-12 16:00:10',
+        actionType: 'Status Change',
+        userId: 'USR-2024-001',
+        triggerReason: 'Case reviewed by mental health professional.',
+        performedBy: 'Admin (Dr. Aris)',
+        status: 'Professional Assigned'
+    },
+    {
+        id: 'LOG-004',
+        timestamp: '2024-02-12 10:20:00',
+        actionType: 'Resolved',
+        userId: 'USR-2024-012',
+        triggerReason: 'Post-intervention check-in showed stable metrics for 48h.',
+        performedBy: 'Admin (Sarah C.)',
+        status: 'Case Resolved'
+    },
+    {
+        id: 'LOG-005',
+        timestamp: '2024-02-12 09:45:30',
+        actionType: 'Escalation',
+        userId: 'USR-2024-045',
+        triggerReason: 'Keywords related to self-harm detected in voice note.',
+        performedBy: 'AI System',
+        status: 'Critical Alert'
+    },
+    {
+        id: 'LOG-006',
+        timestamp: '2024-02-11 22:10:15',
+        actionType: 'AI Action',
+        userId: 'USR-2024-003',
+        triggerReason: 'Social isolation metric exceeded 72h threshold.',
+        performedBy: 'AI System',
+        status: 'Resource Shared'
+    },
+    {
+        id: 'LOG-007',
+        timestamp: '2024-02-11 18:30:00',
+        actionType: 'Status Change',
+        userId: 'USR-2024-089',
+        triggerReason: 'Risk level downgraded following therapist sessions.',
+        performedBy: 'Admin (Dr. Aris)',
+        status: 'Status Updated'
+    }
+];
