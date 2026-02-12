@@ -1,14 +1,22 @@
 
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, Filter, ChevronDown, Eye } from 'lucide-react';
+import { Search, Filter, ChevronDown, Eye, Users } from 'lucide-react';
 import RiskBadge from '../components/RiskBadge';
+import LoadingState from '../components/ui/LoadingState';
+import EmptyState from '../components/ui/EmptyState';
 import { riskMonitoringData, userDetailsData } from '../lib/mockData';
 
 const AdminUsers = () => {
     const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState('');
     const [riskFilter, setRiskFilter] = useState('All');
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 800);
+        return () => clearTimeout(timer);
+    }, []);
 
     // Merge data to get names
     const users = riskMonitoringData.map(user => ({
@@ -22,14 +30,18 @@ const AdminUsers = () => {
             user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
             user.id.toLowerCase().includes(searchTerm.toLowerCase());
 
-        const matchesRisk =
-            riskFilter === 'All' ? true :
-                riskFilter === 'High' ? user.riskScore > 85 :
-                    riskFilter === 'Medium' ? (user.riskScore >= 65 && user.riskScore <= 85) :
-                        user.riskScore < 65; // Low
+        const matchesRisk = riskFilter === 'All' ? true : user.riskLevel === riskFilter;
 
         return matchesSearch && matchesRisk;
     });
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen bg-slate-950 p-8 flex items-center justify-center">
+                <LoadingState message="Fetching user directory..." />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30">
@@ -75,23 +87,23 @@ const AdminUsers = () => {
                     </div>
                 </div>
 
-                {/* Table */}
+                {/* User Table Section */}
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left border-collapse">
-                            <thead>
-                                <tr className="border-b border-slate-800 bg-slate-900/50">
-                                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">User ID</th>
-                                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Name</th>
-                                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Affiliation</th>
-                                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Risk Score</th>
-                                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Level</th>
-                                    <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody className="divide-y divide-slate-800">
-                                {filteredUsers.length > 0 ? (
-                                    filteredUsers.map((user) => (
+                    {filteredUsers.length > 0 ? (
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-left border-collapse">
+                                <thead>
+                                    <tr className="border-b border-slate-800 bg-slate-900/50">
+                                        <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">User ID</th>
+                                        <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Name</th>
+                                        <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Affiliation</th>
+                                        <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Risk Score</th>
+                                        <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500">Level</th>
+                                        <th className="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-800">
+                                    {filteredUsers.map((user) => (
                                         <tr
                                             key={user.id}
                                             onClick={() => navigate(`/app/admin-user/${user.id}`)}
@@ -129,17 +141,17 @@ const AdminUsers = () => {
                                                 </button>
                                             </td>
                                         </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td colSpan="6" className="p-8 text-center text-slate-500">
-                                            No users found matching your filters.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </table>
-                    </div>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    ) : (
+                        <EmptyState
+                            title="No users found"
+                            description={`We couldn't find any users matching "${searchTerm}" with risk level "${riskFilter}".`}
+                            icon={Users}
+                        />
+                    )}
                 </div>
             </main>
         </div>

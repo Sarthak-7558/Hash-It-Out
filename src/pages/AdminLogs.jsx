@@ -1,6 +1,8 @@
 
-import React, { useState, useMemo } from 'react';
-import { Search, Filter, Clock, User, Shield, AlertCircle, CheckCircle } from 'lucide-react';
+import React, { useState, useMemo, useEffect} from 'react';
+import { Search, Filter, Clock, User, Shield, AlertCircle, CheckCircle, ClipboardList } from 'lucide-react';
+import LoadingState from '../components/ui/LoadingState';
+import EmptyState from '../components/ui/EmptyState';
 import { systemActivityLogs } from '../lib/mockData';
 
 const LogBadge = ({ type }) => {
@@ -23,6 +25,12 @@ const LogBadge = ({ type }) => {
 const AdminLogs = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [filterType, setFilterType] = useState('All');
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 800);
+        return () => clearTimeout(timer);
+    }, []);
 
     const filteredLogs = useMemo(() => {
         return systemActivityLogs.filter((log) => {
@@ -36,6 +44,14 @@ const AdminLogs = () => {
             return matchesSearch && matchesFilter;
         });
     }, [searchTerm, filterType]);
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen bg-slate-950 p-8 flex items-center justify-center">
+                <LoadingState message="Fetching system activity logs..." />
+            </div>
+        );
+    }
 
     return (
         <div className="min-h-screen bg-slate-950 p-6 space-y-8">
@@ -138,8 +154,12 @@ const AdminLogs = () => {
                                 ))
                             ) : (
                                 <tr>
-                                    <td colSpan="6" className="px-6 py-12 text-center text-slate-500 italic">
-                                        No logs found matching your criteria.
+                                    <td colSpan="6" className="px-0 py-0">
+                                        <EmptyState
+                                            title="No logs matching your search"
+                                            description={`We couldn't find any log entries for "${searchTerm}".`}
+                                            icon={ClipboardList}
+                                        />
                                     </td>
                                 </tr>
                             )}

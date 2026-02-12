@@ -1,5 +1,6 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import LoadingState from '../components/ui/LoadingState';
 import {
     LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
     BarChart, Bar, Cell,
@@ -8,6 +9,20 @@ import {
 import { analyticsGlobalRiskTrend, affiliationRiskData, signalContributionData } from '../lib/mockData';
 
 const AdminAnalytics = () => {
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setIsLoading(false), 800);
+        return () => clearTimeout(timer);
+    }, []);
+
+    if (isLoading) {
+        return (
+            <div className="min-h-screen bg-slate-950 p-8 flex items-center justify-center">
+                <LoadingState message="Generating heuristic analytics..." />
+            </div>
+        );
+    }
     return (
         <div className="min-h-screen bg-slate-950 p-6 space-y-8">
             {/* Header */}
