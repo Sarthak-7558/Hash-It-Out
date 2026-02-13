@@ -18,55 +18,60 @@ const AdminAnalytics = () => {
 
     if (isLoading) {
         return (
-            <div className="min-h-screen bg-slate-950 p-8 flex items-center justify-center">
-                <LoadingState message="Generating heuristic analytics..." />
+            <div className="min-h-screen bg-slate-50 p-8 flex items-center justify-center">
+                <LoadingState message="Generating demographic analytics..." />
             </div>
         );
     }
     return (
-        <div className="min-h-screen bg-slate-950 p-6 space-y-8">
+        <div className="min-h-screen bg-[#F8FAFC] p-8 md:p-10 space-y-10">
             {/* Header */}
             <div className="space-y-1">
-                <h1 className="text-3xl font-bold text-slate-100 tracking-tight">System Analytics</h1>
-                <p className="text-slate-400 text-lg">Global mental health risk trends and insights</p>
+                <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">System Analytics</h1>
+                <p className="text-slate-500 text-lg font-medium">Population risk evolution and contribution metrics.</p>
             </div>
 
             {/* Grid Layout */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 min-w-0">
 
                 {/* Section 1: Global Risk Trend */}
-                <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+                <div className="lg:col-span-2 bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-8">
                     <div>
-                        <h3 className="text-xl font-semibold text-slate-100">Global Risk Trend</h3>
-                        <p className="text-sm text-slate-400">Monthly evolution of average risk levels</p>
+                        <h3 className="text-xl font-bold text-slate-900">Population Risk Trajectory</h3>
+                        <p className="text-sm text-slate-500 font-medium">Average system risk levels monitored monthly.</p>
                     </div>
-                    <div className="h-[400px] w-full">
+                    <div className="h-[450px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <LineChart data={analyticsGlobalRiskTrend} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
                                 <XAxis
                                     dataKey="month"
                                     axisLine={false}
                                     tickLine={false}
-                                    tick={{ fill: '#94a3b8', fontSize: 13 }}
+                                    tick={{ fill: '#94A3B8', fontSize: 13, fontWeight: 500 }}
                                     dy={10}
                                 />
                                 <YAxis
                                     axisLine={false}
                                     tickLine={false}
-                                    tick={{ fill: '#94a3b8', fontSize: 13 }}
+                                    tick={{ fill: '#94A3B8', fontSize: 13, fontWeight: 500 }}
                                 />
                                 <Tooltip
-                                    contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px' }}
-                                    itemStyle={{ color: '#2dd4bf' }}
+                                    contentStyle={{
+                                        backgroundColor: '#ffffff',
+                                        border: '1px solid #E2E8F0',
+                                        borderRadius: '16px',
+                                        boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)'
+                                    }}
+                                    itemStyle={{ color: '#6366F1', fontWeight: 700 }}
                                 />
                                 <Line
                                     type="monotone"
                                     dataKey="value"
-                                    stroke="#2dd4bf"
+                                    stroke="#6366F1"
                                     strokeWidth={4}
-                                    dot={{ r: 6, fill: '#0f172a', stroke: '#2dd4bf', strokeWidth: 3 }}
-                                    activeDot={{ r: 8, fill: '#2dd4bf' }}
+                                    dot={{ r: 6, fill: '#ffffff', stroke: '#6366F1', strokeWidth: 3 }}
+                                    activeDot={{ r: 8, fill: '#6366F1', stroke: '#ffffff', strokeWidth: 2 }}
                                 />
                             </LineChart>
                         </ResponsiveContainer>
@@ -74,32 +79,37 @@ const AdminAnalytics = () => {
                 </div>
 
                 {/* Section 2: Risk Distribution by Affiliation */}
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+                <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-8">
                     <div>
-                        <h3 className="text-xl font-semibold text-slate-100">Risk by Affiliation</h3>
-                        <p className="text-sm text-slate-400">Average risk score across sectors</p>
+                        <h3 className="text-xl font-bold text-slate-900">Geographic & Sector Risk</h3>
+                        <p className="text-sm text-slate-500 font-medium">Risk distribution across organizational sectors.</p>
                     </div>
                     <div className="h-[350px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={affiliationRiskData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1e293b" />
+                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F1F5F9" />
                                 <XAxis
                                     dataKey="name"
                                     axisLine={false}
                                     tickLine={false}
-                                    tick={{ fill: '#94a3b8', fontSize: 12 }}
-                                    dy={10}
+                                    tick={{ fill: '#64748B', fontSize: 12, fontWeight: 600 }}
+                                    dy={12}
                                 />
                                 <YAxis
                                     axisLine={false}
                                     tickLine={false}
-                                    tick={{ fill: '#94a3b8', fontSize: 12 }}
+                                    tick={{ fill: '#64748B', fontSize: 12, fontWeight: 600 }}
                                 />
                                 <Tooltip
-                                    cursor={{ fill: 'rgba(30, 41, 59, 0.5)' }}
-                                    contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px' }}
+                                    cursor={{ fill: '#F8FAFC' }}
+                                    contentStyle={{
+                                        backgroundColor: '#ffffff',
+                                        border: '1px solid #E2E8F0',
+                                        borderRadius: '16px',
+                                        boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)'
+                                    }}
                                 />
-                                <Bar dataKey="score" radius={[8, 8, 0, 0]}>
+                                <Bar dataKey="score" radius={[10, 10, 10, 10]} barSize={40}>
                                     {affiliationRiskData.map((entry, index) => (
                                         <Cell key={`cell-${index}`} fill={entry.color} />
                                     ))}
@@ -110,10 +120,10 @@ const AdminAnalytics = () => {
                 </div>
 
                 {/* Section 3: Signal Contribution Breakdown */}
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+                <div className="bg-white border border-slate-200 rounded-3xl p-8 shadow-sm space-y-8">
                     <div>
-                        <h3 className="text-xl font-semibold text-slate-100">Signal Contribution</h3>
-                        <p className="text-sm text-slate-400">Weightage of behavioral indicators</p>
+                        <h3 className="text-xl font-bold text-slate-900">Diagnostic Indicators</h3>
+                        <p className="text-sm text-slate-500 font-medium">Behavioral metric contribution weightage.</p>
                     </div>
                     <div className="h-[350px] w-full relative">
                         <ResponsiveContainer width="100%" height="100%">
@@ -122,9 +132,9 @@ const AdminAnalytics = () => {
                                     data={signalContributionData}
                                     cx="50%"
                                     cy="50%"
-                                    innerRadius={80}
-                                    outerRadius={120}
-                                    paddingAngle={8}
+                                    innerRadius={90}
+                                    outerRadius={130}
+                                    paddingAngle={10}
                                     dataKey="value"
                                 >
                                     {signalContributionData.map((entry, index) => (
@@ -132,7 +142,12 @@ const AdminAnalytics = () => {
                                     ))}
                                 </Pie>
                                 <Tooltip
-                                    contentStyle={{ backgroundColor: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px' }}
+                                    contentStyle={{
+                                        backgroundColor: '#ffffff',
+                                        border: '1px solid #E2E8F0',
+                                        borderRadius: '16px',
+                                        boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1)'
+                                    }}
                                 />
                             </PieChart>
                         </ResponsiveContainer>
@@ -140,18 +155,20 @@ const AdminAnalytics = () => {
                         {/* Custom Legend */}
                         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none">
                             <div className="text-center">
-                                <span className="block text-2xl font-bold text-slate-100">Signals</span>
-                                <span className="block text-xs text-slate-500 uppercase">Metrics</span>
+                                <span className="block text-3xl font-extrabold text-slate-900">AI</span>
+                                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">Weights</span>
                             </div>
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-2 gap-6">
                         {signalContributionData.map((item) => (
-                            <div key={item.name} className="flex items-center space-x-2">
-                                <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                                <span className="text-sm text-slate-400">{item.name}</span>
-                                <span className="text-sm font-bold text-slate-200">{item.value}%</span>
+                            <div key={item.name} className="flex items-center space-x-3 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                <div className="w-3.5 h-3.5 rounded-full shadow-sm" style={{ backgroundColor: item.color }} />
+                                <div className="flex flex-col">
+                                    <span className="text-xs font-bold text-slate-400 uppercase tracking-tighter">{item.name}</span>
+                                    <span className="text-lg font-extrabold text-slate-800 leading-none mt-0.5">{item.value}%</span>
+                                </div>
                             </div>
                         ))}
                     </div>

@@ -56,12 +56,6 @@ import AdminUsers from '@/pages/AdminUsers'
 import AdminAnalytics from '@/pages/AdminAnalytics'
 import AdminLogs from '@/pages/AdminLogs'
 
-// 🔹 (Optional: keep these if still needed)
-import Subjects from '@/pages/subjects'
-import Contest from '@/pages/contest'
-import Ranking from '@/pages/ranking'
-import History from '@/pages/history'
-
 function Routings() {
   return (
     <Router>
@@ -83,11 +77,6 @@ function Routings() {
           <Route path="admin-analytics" element={<AdminAnalytics />} />
           <Route path="admin-logs" element={<AdminLogs />} />
 
-          {/* Optional old student routes (remove later if not needed) */}
-          <Route path="subject" element={<Subjects />} />
-          <Route path="contest" element={<Contest />} />
-          <Route path="ranking" element={<Ranking />} />
-          <Route path="history" element={<History />} />
 
         </Route>
 

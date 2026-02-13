@@ -65,7 +65,7 @@ function DonutChart({ value, max, color, label, size = 100 }) {
   const gap = circ - filled;
   return (
     <svg width={size} height={size} viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#F0E6D8" strokeWidth="10" />
+      <circle cx="50" cy="50" r={r} fill="none" stroke="#F1F5F9" strokeWidth="10" />
       <circle
         cx="50" cy="50" r={r} fill="none"
         stroke={color} strokeWidth="10"
@@ -73,10 +73,10 @@ function DonutChart({ value, max, color, label, size = 100 }) {
         strokeLinecap="round"
         transform="rotate(-90 50 50)"
       />
-      <text x="50" y="46" textAnchor="middle" fontSize="13" fontWeight="700" fill="#3B1F0E" fontFamily="Georgia, serif">
+      <text x="50" y="46" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1E293B" fontFamily="Inter, sans-serif">
         {value}
       </text>
-      <text x="50" y="60" textAnchor="middle" fontSize="8" fill="#A08060" fontFamily="Georgia, serif">
+      <text x="50" y="60" textAnchor="middle" fontSize="8" fill="#94A3B8" fontFamily="Inter, sans-serif">
         {label}
       </text>
     </svg>
@@ -87,11 +87,13 @@ const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
     return (
       <div style={{
-        background: "#3B1F0E", color: "#fff", borderRadius: 10,
-        padding: "6px 12px", fontSize: 12, fontFamily: "Georgia, serif",
+        background: "#FFFFFF", color: "#1E293B", borderRadius: 12,
+        padding: "10px 16px", fontSize: 13, fontFamily: "Inter, sans-serif",
+        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+        border: "1px solid #E2E8F0",
       }}>
-        <div style={{ opacity: 0.7 }}>{label}</div>
-        <div style={{ fontWeight: 700, fontSize: 14 }}>{payload[0].value}%</div>
+        <div style={{ color: "#94A3B8", marginBottom: 2, fontWeight: 500 }}>{label}</div>
+        <div style={{ fontWeight: 800, fontSize: 15, color: "#6366F1" }}>{payload[0].value}%</div>
       </div>
     );
   }
@@ -109,294 +111,183 @@ export default function Dashboard() {
   return (
     <div
       style={{
-        background: "#F7F0E8",
+        background: "#F8FAFC",
         minHeight: "100%",
-        padding: "28px 28px 28px 24px",
-        fontFamily: "Georgia, 'Times New Roman', serif",
-        overflowY: "auto",
+        padding: "32px",
+        fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
+        color: "#1E293B",
       }}
     >
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      {/* Header Section */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
         <div>
-          <h1 style={{ fontSize: 24, fontWeight: 700, color: "#3B1F0E", margin: 0 }}>Welcome, {user?.fullName || user?.username || "User"} 👋</h1>
-          <p style={{ fontSize: 13, color: "#A08060", margin: "2px 0 0" }}>
-            Here's your performance overview
+          <h1 style={{ fontSize: 28, fontWeight: 800, color: "#0F172A", margin: 0, letterSpacing: "-0.025em" }}>
+            Overview
+          </h1>
+          <p style={{ fontSize: 14, color: "#64748B", marginTop: 4, fontWeight: 500 }}>
+            Systems are performing within optimal parameters.
           </p>
         </div>
-        {/* Search bar */}
-        <div style={{
-          display: "flex", alignItems: "center", gap: 10,
-        }}>
+
+        <div className="flex items-center gap-4">
           <div style={{
-            display: "flex", alignItems: "center", gap: 8,
-            background: "#fff", borderRadius: 14, padding: "8px 14px",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.07)", fontSize: 13,
-            color: "#A08060", minWidth: 180,
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
           }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C4783A" strokeWidth="2.5" strokeLinecap="round">
+            <svg
+              style={{ position: "absolute", left: 16, color: "#94A3B8" }}
+              width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+            >
               <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
             </svg>
-            Search fraud co...
+            <input
+              type="text"
+              placeholder="Search data..."
+              style={{
+                background: "#FFFFFF",
+                border: "1px solid #E2E8F0",
+                borderRadius: "14px",
+                padding: "12px 16px 12px 44px",
+                fontSize: 14,
+                outline: "none",
+                width: "280px",
+                boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
+                color: "#1E293B"
+              }}
+            />
           </div>
-          {/* Avatar cluster */}
-          <div style={{
-            width: 36, height: 36, borderRadius: "50%",
-            background: "linear-gradient(135deg, #C4783A, #8B4513)",
+          <button style={{
+            width: 44, height: 44, borderRadius: "14px",
+            background: "#FFFFFF", border: "1px solid #E2E8F0",
             display: "flex", alignItems: "center", justifyContent: "center",
-            color: "#fff", fontWeight: 700, fontSize: 14,
-          }}>S</div>
-          <div style={{
-            width: 36, height: 36, borderRadius: "50%",
-            background: "#E8D5C0", display: "flex", alignItems: "center",
-            justifyContent: "center", cursor: "pointer",
+            cursor: "pointer", color: "#64748B", boxShadow: "0 1px 2px rgba(0,0,0,0.05)",
           }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A08060" strokeWidth="2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" />
             </svg>
-          </div>
+          </button>
         </div>
       </div>
 
-      {/* Row 1: Main chart + Stress */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 200px", gap: 16, marginBottom: 16 }}>
-        {/* Score Chart Card */}
+      {/* Main Content Grid */}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 320px", gap: 24, marginBottom: 24 }}>
+        {/* Analytics Card */}
         <div style={{
-          background: "#fff", borderRadius: 20, padding: "20px 20px 12px",
-          boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
+          background: "#FFFFFF", borderRadius: 24, padding: "32px",
+          border: "1px solid #E2E8F0",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
         }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 4 }}>
+          <div className="flex items-center justify-between mb-8">
             <div>
-              <div style={{ fontSize: 32, fontWeight: 800, color: "#3B1F0E", lineHeight: 1 }}>
-                {latestScore}.245%
+              <h3 style={{ fontSize: 13, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 8 }}>
+                Success Rate
+              </h3>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+                <span style={{ fontSize: 42, fontWeight: 800, color: "#0F172A", letterSpacing: "-0.05em" }}>{latestScore}.24%</span>
+                <span style={{ fontSize: 14, fontWeight: 600, color: "#10B981", background: "#ECFDF5", padding: "4px 10px", borderRadius: "100px" }}>+2.4%</span>
               </div>
-              <div style={{ fontSize: 12, color: "#A08060", marginTop: 2 }}>Overall Score Index</div>
             </div>
-            <div style={{
-              background: "#3B1F0E", color: "#F7C97A", borderRadius: 10,
-              padding: "5px 12px", fontSize: 12, fontWeight: 600,
-              display: "flex", alignItems: "center", gap: 5,
-            }}>
-              Fraud AI Score
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F7C97A" strokeWidth="2.5">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </div>
-          </div>
 
-          {/* Range tabs */}
-          <div style={{ display: "flex", gap: 4, marginBottom: 8, marginTop: 6 }}>
-            {ranges.map((r) => (
-              <button
-                key={r}
-                onClick={() => setActiveRange(r)}
-                style={{
-                  padding: "4px 10px", borderRadius: 8, border: "none", cursor: "pointer",
-                  fontSize: 11, fontFamily: "Georgia, serif", fontWeight: 600,
-                  background: activeRange === r ? "#3B1F0E" : "transparent",
-                  color: activeRange === r ? "#fff" : "#A08060",
-                  transition: "all 0.2s",
-                }}
-              >
-                {r}
-              </button>
-            ))}
-          </div>
-
-          <ResponsiveContainer width="100%" height={160}>
-            <AreaChart data={currentData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <defs>
-                <linearGradient id="scoreGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#C4783A" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#C4783A" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <XAxis dataKey="time" tick={{ fontSize: 10, fill: "#C0A882", fontFamily: "Georgia" }} axisLine={false} tickLine={false} />
-              <YAxis domain={[40, 100]} tick={{ fontSize: 10, fill: "#C0A882", fontFamily: "Georgia" }} axisLine={false} tickLine={false} />
-              <Tooltip content={<CustomTooltip />} />
-              <Area
-                type="monotone" dataKey="score"
-                stroke="#C4783A" strokeWidth={2.5}
-                fill="url(#scoreGrad)"
-                dot={(props) => {
-                  const { cx, cy, index, payload } = props;
-                  const isLast = index === currentData.length - 1;
-                  if (!isLast) return <circle key={index} cx={cx} cy={cy} r={3} fill="#C4783A" stroke="#fff" strokeWidth={1.5} />;
-                  return (
-                    <g key={index}>
-                      <circle cx={cx} cy={cy} r={6} fill="#3B1F0E" stroke="#fff" strokeWidth={2} />
-                      <text x={cx} y={cy - 12} textAnchor="middle" fontSize={10} fill="#3B1F0E" fontFamily="Georgia" fontWeight={700}>
-                        {payload.score}%
-                      </text>
-                    </g>
-                  );
-                }}
-                activeDot={{ r: 6, fill: "#C4783A", stroke: "#fff", strokeWidth: 2 }}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Stress Level Card */}
-        <div style={{
-          background: "#fff", borderRadius: 20, padding: 18,
-          boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-          display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8,
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", width: "100%", marginBottom: 4 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#3B1F0E" }}>Stress Level</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A08060" strokeWidth="2">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </div>
-
-          <div style={{ fontSize: 26, fontWeight: 800, color: "#3B1F0E", alignSelf: "flex-start" }}>8.2x</div>
-
-          {/* Donut */}
-          <DonutChart value={72} max={100} color="#C4783A" label="Core" size={110} />
-
-          {/* Legend */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
-            {[
-              { label: "Core", color: "#C4783A", val: "72%" },
-              { label: "REM", color: "#3B1F0E", val: "18%" },
-              { label: "Post-REM", color: "#E8D5C0", val: "10%" },
-            ].map((item) => (
-              <div key={item.label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#6B4226" }}>
-                <div style={{ width: 8, height: 8, borderRadius: 2, background: item.color, flexShrink: 0 }} />
-                <span style={{ flex: 1 }}>{item.label}</span>
-                <span style={{ fontWeight: 700 }}>{item.val}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Row 2: Stat Cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 16 }}>
-        {/* Sleep Level */}
-        <div style={{
-          background: "#fff", borderRadius: 20, padding: 18,
-          boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#3B1F0E" }}>Sleep Level</span>
-            <div style={{
-              background: "#FFF3E8", borderRadius: 8, padding: "3px 8px",
-              fontSize: 10, color: "#C4783A", fontWeight: 600,
-            }}>Weekly</div>
-          </div>
-          <div style={{ fontSize: 28, fontWeight: 800, color: "#3B1F0E", marginBottom: 10 }}>
-            8.2<span style={{ fontSize: 14, fontWeight: 600, color: "#A08060" }}>h</span>
-          </div>
-          <ResponsiveContainer width="100%" height={60}>
-            <BarChart data={sleepData} barSize={8} margin={{ top: 0, right: 0, left: 0, bottom: 0 }}>
-              <Bar dataKey="hours" radius={[4, 4, 0, 0]}>
-                {sleepData.map((entry, index) => (
-                  <Cell key={index} fill={entry.active ? "#C4783A" : "#E8D5C0"} />
-                ))}
-              </Bar>
-              <XAxis dataKey="day" tick={{ fontSize: 9, fill: "#C0A882", fontFamily: "Georgia" }} axisLine={false} tickLine={false} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-
-        {/* Health Journal */}
-        <div style={{
-          background: "#3B1F0E", borderRadius: 20, padding: 18,
-          boxShadow: "0 4px 20px rgba(0,0,0,0.12)",
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#F7F0E8" }}>Health Journal</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C4783A" strokeWidth="2">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </div>
-          <div style={{ fontSize: 28, fontWeight: 800, color: "#F7C97A", marginBottom: 10 }}>
-            16<span style={{ fontSize: 14, fontWeight: 600, color: "#A08060" }}>d</span>
-          </div>
-          {/* Dot calendar */}
-          <div style={{
-            display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4,
-          }}>
-            {calendarDots.map((dot) => (
-              <div
-                key={dot.id}
-                style={{
-                  width: "100%", aspectRatio: "1",
-                  borderRadius: "50%",
-                  background: dot.highlight ? "#C4783A" : dot.filled ? "#6B4226" : "rgba(255,255,255,0.1)",
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* AI Chatbot */}
-        <div style={{
-          background: "#C4783A", borderRadius: 20, padding: 18,
-          boxShadow: "0 4px 20px rgba(196,120,58,0.3)",
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#fff" }}>AI Chatbot</span>
-            <div style={{
-              background: "rgba(255,255,255,0.2)", borderRadius: 8, padding: "3px 8px",
-              fontSize: 10, color: "#fff", fontWeight: 600,
-            }}>Active</div>
-          </div>
-          <div style={{ fontSize: 32, fontWeight: 800, color: "#fff", marginBottom: 6 }}>
-            187<span style={{ fontSize: 16 }}>+</span>
-          </div>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", marginBottom: 14 }}>
-            Conversations this month
-          </div>
-          {/* Chat bubbles decorative */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-            {["Explain photosynthesis...", "What is gravity?", "How do I study?"].map((msg, i) => (
-              <div
-                key={i}
-                style={{
-                  background: "rgba(255,255,255,0.2)", borderRadius: 10,
-                  padding: "5px 10px", fontSize: 10, color: "#fff",
-                  opacity: 1 - i * 0.2,
-                }}
-              >
-                {msg}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Go Pro */}
-        <div style={{
-          background: "#FFF3E8", borderRadius: 20, padding: 18,
-          boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-          display: "flex", flexDirection: "column", justifyContent: "space-between",
-          border: "1px solid #F0DCC8",
-        }}>
-          <div>
-            <div style={{ fontSize: 16, fontWeight: 800, color: "#3B1F0E", marginBottom: 6 }}>
-              Let's Go Pro Today! 🚀
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 4, marginBottom: 14 }}>
-              {["200K LLMs", "Unlimited contests", "Priority support"].map((feat) => (
-                <div key={feat} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "#6B4226" }}>
-                  <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#C4783A" }} />
-                  {feat}
-                </div>
+            <div style={{ display: "flex", background: "#F1F5F9", padding: "4px", borderRadius: "12px" }}>
+              {ranges.slice(0, 3).map((r) => (
+                <button
+                  key={r}
+                  onClick={() => setActiveRange(r)}
+                  style={{
+                    padding: "8px 16px", borderRadius: "8px", border: "none", cursor: "pointer",
+                    fontSize: 12, fontWeight: 600,
+                    background: activeRange === r ? "#FFFFFF" : "transparent",
+                    color: activeRange === r ? "#0F172A" : "#64748B",
+                    boxShadow: activeRange === r ? "0 1px 3px rgba(0,0,0,0.1)" : "none",
+                    transition: "all 0.2s",
+                  }}
+                >
+                  {r}
+                </button>
               ))}
             </div>
           </div>
-          <button style={{
-            background: "linear-gradient(135deg, #C4783A 0%, #8B4513 100%)",
-            color: "#fff", border: "none", borderRadius: 12,
-            padding: "9px 0", fontSize: 12, fontWeight: 700,
-            cursor: "pointer", width: "100%", fontFamily: "Georgia, serif",
-            boxShadow: "0 4px 12px rgba(196,120,58,0.4)",
-          }}>
-            Upgrade Now →
-          </button>
+
+          <div style={{ height: 260, width: "100%", marginTop: 20 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={currentData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6366F1" stopOpacity={0.1} />
+                    <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="time" tick={{ fontSize: 12, fill: "#94A3B8" }} axisLine={false} tickLine={false} dy={10} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: "#94A3B8" }} axisLine={false} tickLine={false} />
+                <Tooltip content={<CustomTooltip />} />
+                <Area
+                  type="monotone"
+                  dataKey="score"
+                  stroke="#6366F1"
+                  strokeWidth={3}
+                  fillOpacity={1}
+                  fill="url(#colorScore)"
+                  activeDot={{ r: 6, strokeWidth: 0, fill: "#4F46E5" }}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
+
+        {/* System Load Card */}
+        <div style={{
+          background: "#FFFFFF", borderRadius: 24, padding: "32px",
+          border: "1px solid #E2E8F0",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+          display: "flex", flexDirection: "column",
+        }}>
+          <h3 style={{ fontSize: 13, fontWeight: 700, color: "#64748B", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 24 }}>
+            System Efficiency
+          </h3>
+
+          <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <DonutChart value={84} max={100} color="#6366F1" label="Efficiency" size={180} />
+          </div>
+
+          <div style={{ marginTop: 32, display: "flex", flexDirection: "column", gap: 16 }}>
+            {[
+              { label: "Computational Load", color: "#6366F1", val: 84 },
+              { label: "Network Latency", color: "#94A3B8", val: 12 },
+              { label: "Other", color: "#E2E8F0", val: 4 },
+            ].map((item) => (
+              <div key={item.label}>
+                <div className="flex justify-between items-center mb-2">
+                  <span style={{ fontSize: 13, fontWeight: 600, color: "#475569" }}>{item.label}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: "#0F172A" }}>{item.val}%</span>
+                </div>
+                <div style={{ height: 6, width: "100%", background: "#F1F5F9", borderRadius: 10 }}>
+                  <div style={{ height: "100%", width: `${item.val}%`, background: item.color, borderRadius: 10 }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Stats Row */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+        {[
+          { title: "Active Users", value: "2.4k", change: "+12%", color: "#6366F1" },
+          { title: "Memory Usage", value: "4.2gb", change: "Optimal", color: "#10B981" },
+          { title: "Down Time", value: "12m", change: "-4m", color: "#F59E0B" },
+          { title: "Server Load", value: "64%", change: "Stable", color: "#6366F1" },
+        ].map((stat, i) => (
+          <div key={i} style={{
+            background: "#FFFFFF", borderRadius: 24, padding: "24px",
+            border: "1px solid #E2E8F0",
+            boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+          }}>
+            <h4 style={{ fontSize: 13, fontWeight: 600, color: "#64748B", marginBottom: 12 }}>{stat.title}</h4>
+            <div style={{ fontSize: 24, fontWeight: 800, color: "#0F172A" }}>{stat.value}</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: stat.color, marginTop: 4 }}>{stat.change}</div>
+          </div>
+        ))}
       </div>
     </div>
   );

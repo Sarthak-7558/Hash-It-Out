@@ -16,11 +16,11 @@ export default function AppSidebar() {
   const { user } = useUser();
 
   const mainItems = [
-    { title: "Subjects", url: "/app/subject", icon: FileText },
-    { title: "Contest", url: "/app/contest", icon: Sword },
+    { title: "Analytics", url: "/app/analytics", icon: FileText },
+    { title: "Users", url: "/app/admin-users", icon: Sword },
     { title: "Dashboard", url: "/app", icon: Home },
-    { title: "Ranking", url: "/app/ranking", icon: BarChart },
-    { title: "History", url: "/app/history", icon: History },
+    { title: "Logs", url: "/app/admin-logs", icon: BarChart },
+    { title: "History", url: "/app/admin-history", icon: History },
   ];
 
   return (
@@ -30,7 +30,7 @@ export default function AppSidebar() {
         width: "64px",
         background: "#3B1F0E",
         borderRadius: "0",
-        
+
         position: "relative",
         flexShrink: 0,
       }}
@@ -168,7 +168,7 @@ export default function AppSidebar() {
         </div>
       </div>
 
-   
+
     </div>
   );
 }
