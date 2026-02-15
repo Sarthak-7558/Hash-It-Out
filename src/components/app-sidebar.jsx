@@ -20,7 +20,7 @@ export default function AppSidebar() {
     { title: "Users", url: "/app/admin-users", icon: Sword },
     { title: "Dashboard", url: "/app", icon: Home },
     { title: "Logs", url: "/app/admin-logs", icon: BarChart },
-    { title: "History", url: "/app/admin-history", icon: History },
+    { title: "History", url: "/app/admin-critical", icon: History },
   ];
 
   return (
