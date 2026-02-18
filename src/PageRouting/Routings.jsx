@@ -1,8 +1,7 @@
 
-
-
 import React from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { SignedIn, RedirectToSignIn, SignedOut } from '@clerk/clerk-react'
 
 import LandingPage from '../pages/LandingPage'
 import Layout from './Layout'
@@ -15,29 +14,44 @@ import AdminUsers from '@/pages/AdminUsers'
 import AdminAnalytics from '@/pages/AdminAnalytics'
 import AdminLogs from '@/pages/AdminLogs'
 
+// Auth guard wrapper
+const ProtectedRoute = ({ children }) => (
+  <>
+    <SignedIn>{children}</SignedIn>
+    <SignedOut><RedirectToSignIn /></SignedOut>
+  </>
+)
+
 function Routings() {
   return (
     <Router>
       <Routes>
 
-        {/* Landing Page */}
+        {/* 🔹 Landing Page */}
         <Route path="/" element={<LandingPage />} />
 
-        {/* Admin Panel */}
-        <Route path="/app" element={<Layout />}>
+        {/* 🔹 Admin Panel Layout — Protected */}
+        <Route path="/app" element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }>
 
-          {/* ✅ Default = Admin Dashboard */}
-          <Route index element={<AdminDashboard />} />
+          {/* ✅ Redirect /app → /app/admin-dashboard */}
+          <Route index element={<Navigate to="admin-dashboard" replace />} />
 
-          {/* Admin Sub Routes */}
+          {/* 🔹 Admin Routes */}
+          <Route path="admin-dashboard" element={<AdminDashboard />} />
           <Route path="admin-users" element={<AdminUsers />} />
           <Route path="admin-user/:id" element={<AdminUserDetails />} />
           <Route path="admin-critical" element={<AdminCriticalCases />} />
           <Route path="analytics" element={<AdminAnalytics />} />
           <Route path="admin-logs" element={<AdminLogs />} />
 
-
         </Route>
+
+        {/* 🔹 Catch-all */}
+        <Route path="*" element={<Navigate to="/" replace />} />
 
       </Routes>
     </Router>

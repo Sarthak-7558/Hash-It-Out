@@ -1,157 +1,121 @@
 import React from "react";
 import {
-  Home,
-  FileText,
-  Sword,
-  BarChart,
-  History,
+  LayoutDashboard,
+  Users,
+  Activity,
+  ShieldAlert,
+  ClipboardList,
   Settings,
-  ChevronLeft,
+  Brain
 } from "lucide-react";
 import { UserButton, SignedIn, useUser } from "@clerk/clerk-react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function AppSidebar() {
   const location = useLocation();
+  const navigate = useNavigate();
   const { user } = useUser();
 
   const mainItems = [
-    { title: "Analytics", url: "/app/analytics", icon: FileText },
-    { title: "Users", url: "/app/admin-users", icon: Sword },
-    { title: "Dashboard", url: "/app", icon: Home },
-    { title: "Logs", url: "/app/admin-logs", icon: BarChart },
-    { title: "History", url: "/app/admin-critical", icon: History },
+    { title: "Dashboard", url: "/app/admin-dashboard", icon: LayoutDashboard },
+    { title: "Users", url: "/app/admin-users", icon: Users },
+    { title: "Analytics", url: "/app/analytics", icon: Activity },
+    { title: "Critical", url: "/app/admin-critical", icon: ShieldAlert },
+    { title: "Logs", url: "/app/admin-logs", icon: ClipboardList },
   ];
 
   return (
     <div
-      className="flex flex-col items-center h-full py-4 px-2 mr-2 gap-3"
+      className="flex flex-col items-center h-full py-6 px-3 mr-2 gap-4 border-r border-slate-100 shadow-sm"
       style={{
-        width: "64px",
-        background: "#3B1F0E",
-        borderRadius: "0",
-
+        width: "80px",
+        background: "#FFFFFF",
         position: "relative",
         flexShrink: 0,
+        zIndex: 40
       }}
     >
       {/* Logo mark at top */}
       <div
-        className="flex items-center justify-center mb-2"
+        onClick={() => navigate("/")}
+        className="flex items-center justify-center mb-4 cursor-pointer group"
         style={{
-          width: "38px",
-          height: "38px",
-          borderRadius: "12px",
-          background: "linear-gradient(135deg, #C4783A 0%, #8B4513 100%)",
-          boxShadow: "0 2px 8px rgba(196,120,58,0.4)",
+          width: "48px",
+          height: "48px",
+          borderRadius: "16px",
+          background: "linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)",
+          boxShadow: "0 4px 12px rgba(37,99,235,0.2)",
           flexShrink: 0,
         }}
       >
-        {/* Simple diamond/dot logo mark */}
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-          <circle cx="9" cy="9" r="3" fill="white" opacity="0.9" />
-          <circle cx="9" cy="3" r="1.5" fill="white" opacity="0.5" />
-          <circle cx="9" cy="15" r="1.5" fill="white" opacity="0.5" />
-          <circle cx="3" cy="9" r="1.5" fill="white" opacity="0.5" />
-          <circle cx="15" cy="9" r="1.5" fill="white" opacity="0.5" />
-        </svg>
+        <Brain className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
       </div>
 
       {/* Divider */}
-      <div
-        style={{
-          width: "32px",
-          height: "1px",
-          background: "rgba(255,255,255,0.08)",
-          flexShrink: 0,
-        }}
-      />
+      <div className="w-8 h-px bg-slate-100 shrink-0" />
 
       {/* Main nav icons */}
-      <nav className="flex flex-col items-center justify-center gap-8 flex-1 w-full">
+      <nav className="flex flex-col items-center gap-6 flex-1 w-full mt-4">
         {mainItems.map((item) => {
           const isActive = location.pathname === item.url;
           return (
-            <a
+            <button
               key={item.title}
-              href={item.url}
+              onClick={() => navigate(item.url)}
               title={item.title}
-              className="flex items-center justify-center transition-all"
+              className="flex items-center justify-center transition-all relative group"
               style={{
-                width: "42px",
-                height: "42px",
+                width: "48px",
+                height: "48px",
                 borderRadius: "14px",
                 background: isActive
-                  ? "linear-gradient(135deg, #C4783A 0%, #A0522D 100%)"
+                  ? "rgba(37,99,235,0.1)"
                   : "transparent",
-                boxShadow: isActive
-                  ? "0 4px 12px rgba(196,120,58,0.45)"
-                  : "none",
-                color: isActive ? "#fff" : "rgba(255,255,255,0.45)",
+                color: isActive ? "#2563eb" : "#94a3b8",
                 flexShrink: 0,
               }}
-              onMouseEnter={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.background = "rgba(255,255,255,0.07)";
-                  e.currentTarget.style.color = "rgba(255,255,255,0.8)";
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "rgba(255,255,255,0.45)";
-                }
-              }}
             >
-              <item.icon size={18} strokeWidth={isActive ? 2.5 : 2} />
-            </a>
+              <item.icon size={22} strokeWidth={isActive ? 2.5 : 2} />
+
+              {isActive && (
+                <div className="absolute right-[-14px] w-1 h-6 bg-blue-600 rounded-l-full" />
+              )}
+
+              {!isActive && (
+                <div className="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
+                  {item.title}
+                </div>
+              )}
+            </button>
           );
         })}
       </nav>
 
       {/* Divider */}
-      <div
-        style={{
-          width: "32px",
-          height: "1px",
-          background: "rgba(255,255,255,0.08)",
-          flexShrink: 0,
-        }}
-      />
+      <div className="w-8 h-px bg-slate-100 shrink-0" />
 
       {/* Bottom section: account + settings */}
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-4 mb-2">
         {/* Settings */}
-        <a
-          href="#"
+        <button
           title="Settings"
-          className="flex items-center justify-center transition-all"
+          className="flex items-center justify-center transition-all text-slate-400 hover:text-slate-600 hover:bg-slate-50"
           style={{
-            width: "42px",
-            height: "42px",
+            width: "48px",
+            height: "48px",
             borderRadius: "14px",
-            color: "rgba(255,255,255,0.45)",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "rgba(255,255,255,0.07)";
-            e.currentTarget.style.color = "rgba(255,255,255,0.8)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "transparent";
-            e.currentTarget.style.color = "rgba(255,255,255,0.45)";
           }}
         >
-          <Settings size={18} strokeWidth={2} />
-        </a>
+          <Settings size={22} strokeWidth={2} />
+        </button>
 
         {/* Clerk user avatar */}
         <div
           className="flex items-center justify-center"
           style={{
-            width: "42px",
-            height: "42px",
+            width: "48px",
+            height: "48px",
             borderRadius: "14px",
-            overflow: "visible",
           }}
         >
           <SignedIn>
@@ -159,7 +123,7 @@ export default function AppSidebar() {
               afterSignOutUrl="/"
               appearance={{
                 elements: {
-                  userButtonAvatarBox: "w-7 h-7",
+                  userButtonAvatarBox: "w-8 h-8",
                   userButtonTrigger: "focus:shadow-none",
                 },
               }}
@@ -167,8 +131,6 @@ export default function AppSidebar() {
           </SignedIn>
         </div>
       </div>
-
-
     </div>
   );
 }
