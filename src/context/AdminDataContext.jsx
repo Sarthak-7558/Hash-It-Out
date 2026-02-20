@@ -1,114 +1,177 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { riskMonitoringData, systemActivityLogs, criticalAlertsData, userDetailsData } from '../lib/mockData';
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { supabase } from '../lib/supabase';
 
 const AdminDataContext = createContext();
 
 export const AdminDataProvider = ({ children }) => {
-    // Merge names from userDetailsData into the users state
-    const initialUsers = riskMonitoringData.map(user => ({
-        ...user,
-        name: userDetailsData[user.id]?.name || `User ${user.id.split('-')[2]}`
-    }));
+    const [users, setUsers] = useState([]);
+    const [logs, setLogs] = useState([]);
+    const [alerts, setAlerts] = useState({
+        totalHighRisk: 0,
+        escalationsToday: 0,
+        criticalUsers: []
+    });
 
-    const [users, setUsers] = useState(initialUsers);
-    const [logs, setLogs] = useState(systemActivityLogs);
-    const [alerts, setAlerts] = useState(criticalAlertsData);
-
-    // Simulation Loop (Moved from AdminDashboard to Context)
+    // =========================
+    // FETCH USERS + METRICS
+    // =========================
     useEffect(() => {
-        const interval = setInterval(() => {
-            setUsers(currentUsers => {
-                const randomIndex = Math.floor(Math.random() * currentUsers.length);
-                const user = { ...currentUsers[randomIndex] };
+        const fetchUsers = async () => {
+            const { data, error } = await supabase
+                .from('profiles')
+                .select(`
+                    id,
+                    full_name,
+                    age,
+                    affiliation_type,
+                    affiliation_name,
+                    last_checkin,
+                    wellbeing_scores (
+                        composite_score,
+                        risk_level,
+                        mood_avg,
+                        stress_avg,
+                        sleep_avg,
+                        sentiment_avg
+                    )
+                `);
 
-                // Random drift ±2 to ±5
-                const drift = (Math.random() > 0.5 ? 1 : -1) * (Math.floor(Math.random() * 4) + 2);
-                const oldScore = user.riskScore;
-                user.riskScore = Math.max(0, Math.min(100, user.riskScore + drift));
+            if (error) {
+                console.error("Supabase error:", error);
+                return;
+            }
 
-                // Update Risk Level
-                user.riskLevel = user.riskScore > 85 ? 'High' : user.riskScore > 65 ? 'Medium' : 'Low';
+            const normalized = data.map(user => {
+                const score = user.wellbeing_scores?.[0];
 
-                // Log generation on threshold crossing
-                if (oldScore <= 85 && user.riskScore > 85) {
-                    const newLog = {
-                        id: `SIM-${Date.now()}`,
-                        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                        actionType: 'Escalation',
-                        userId: user.id,
-                        triggerReason: 'Significant risk score elevation detected via behavioral drift.',
-                        performedBy: 'AI Monitor',
-                        status: 'Alert Sent'
-                    };
-                    setLogs(prev => [newLog, ...prev]);
-                    setAlerts(prev => ({ ...prev, totalHighRisk: prev.totalHighRisk + 1 }));
-                } else if (oldScore <= 65 && user.riskScore > 65) {
-                    const newLog = {
-                        id: `SIM-${Date.now()}`,
-                        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                        actionType: 'AI Action',
-                        userId: user.id,
-                        triggerReason: 'User transitioned to Medium Risk; initiating periodic check-in.',
-                        performedBy: 'AI Assistant',
-                        status: 'Notification Sent'
-                    };
-                    setLogs(prev => [newLog, ...prev]);
-                }
+                return {
+                    id: user.id,
+                    name: user.full_name,
+                    age: user.age ?? 'N/A',
+                    affiliation:
+                        user.affiliation_name ||
+                        user.affiliation_type ||
+                        'N/A',
+                    lastCheckin: user.last_checkin,
+                    riskScore: score?.composite_score ?? 0,
+                    riskLevel:
+                        score?.risk_level === 'high'
+                            ? 'High'
+                            : score?.risk_level === 'medium'
+                                ? 'Medium'
+                                : 'Low',
 
-                const newList = [...currentUsers];
-                newList[randomIndex] = user;
-                return newList;
+                    // ✅ REAL METRICS (converted 0–10 → percentage)
+                    metrics: {
+                        mood: score?.mood_avg ? score.mood_avg * 10 : 0,
+                        stress: score?.stress_avg ? score.stress_avg * 10 : 0,
+                        sleep: score?.sleep_avg ? score.sleep_avg * 10 : 0,
+                        sentiment: score?.sentiment_avg ? score.sentiment_avg * 10 : 0
+                    },
+
+                    status: 'Monitoring'
+                };
             });
-        }, 10000);
 
-        return () => clearInterval(interval);
+            setUsers(normalized);
+
+            // Compute Critical Users
+            const critical = normalized
+                .filter(u => u.riskScore > 85)
+                .map(u => ({
+                    id: u.id,
+                    name: u.name,
+                    issue: "High Risk Detected",
+                    riskScore: u.riskScore,
+                    time: "Now"
+                }));
+
+            setAlerts({
+                totalHighRisk: critical.length,
+                escalationsToday: 0,
+                criticalUsers: critical
+            });
+        };
+
+        fetchUsers();
     }, []);
 
-    const updateUserStatus = (userId, newStatus) => {
-        setUsers(currentUsers => {
-            return currentUsers.map(user => {
-                if (user.id === userId) {
-                    const updatedUser = { ...user, status: newStatus };
+    // =========================
+    // FETCH INTERVENTIONS
+    // =========================
+    useEffect(() => {
+        const fetchLogs = async () => {
+            const { data, error } = await supabase
+                .from('interventions')
+                .select(`
+                    id,
+                    user_id,
+                    assigned_by,
+                    status,
+                    notes,
+                    created_at
+                `)
+                .order('created_at', { ascending: false });
 
-                    // Add manual log entry
-                    const newLog = {
-                        id: `MANUAL-${Date.now()}`,
-                        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                        actionType: 'Status Change',
-                        userId: userId,
-                        triggerReason: `Administrative status update to: ${newStatus}`,
-                        performedBy: 'Admin',
-                        status: 'Updated'
-                    };
-                    setLogs(prev => [newLog, ...prev]);
+            if (error) {
+                console.error("Logs fetch error:", error);
+                return;
+            }
 
-                    return updatedUser;
-                }
-                return user;
-            });
-        });
-    };
+            const formatted = data.map(item => ({
+                id: item.id,
+                timestamp: new Date(item.created_at).toLocaleString(),
+                actionType:
+                    item.status === 'monitoring'
+                        ? 'Escalation'
+                        : item.status === 'under_review'
+                            ? 'Status Change'
+                            : 'AI Action',
+                userId: item.user_id,
+                triggerReason: item.notes,
+                performedBy: item.assigned_by || 'Admin',
+                status: item.status
+            }));
 
-    const addLogEntry = (entry) => {
-        const newLog = {
-            id: `LOG-${Date.now()}`,
-            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            ...entry
+            setLogs(formatted);
         };
-        setLogs(prev => [newLog, ...prev]);
+
+        fetchLogs();
+    }, []);
+
+    // =========================
+    // UPDATE STATUS (UI Only)
+    // =========================
+    const updateUserStatus = (userId, newStatus) => {
+        setUsers(currentUsers =>
+            currentUsers.map(user =>
+                user.id === userId
+                    ? { ...user, status: newStatus }
+                    : user
+            )
+        );
     };
 
-    const getHighRiskUsers = () => users.filter(u => u.riskScore > 85);
+    const getHighRiskUsers = () =>
+        users.filter(u => u.riskScore > 85);
 
     const getDashboardStats = () => {
+        const totalUsers = users.length;
         const highRiskCount = users.filter(u => u.riskScore > 85).length;
-        const avgScore = Math.round(users.reduce((acc, u) => acc + u.riskScore, 0) / users.length);
+
+        const avgScore =
+            totalUsers > 0
+                ? Math.round(
+                    users.reduce((acc, u) => acc + u.riskScore, 0) /
+                    totalUsers
+                )
+                : 0;
 
         return {
             highRiskCount,
             avgScore,
-            totalUsers: users.length,
-            alerts: alerts
+            totalUsers,
+            alerts
         };
     };
 
@@ -117,7 +180,6 @@ export const AdminDataProvider = ({ children }) => {
         logs,
         alerts,
         updateUserStatus,
-        addLogEntry,
         getHighRiskUsers,
         getDashboardStats
     };
