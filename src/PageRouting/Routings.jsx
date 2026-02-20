@@ -14,6 +14,8 @@ import AdminUsers from '@/pages/AdminUsers'
 import AdminAnalytics from '@/pages/AdminAnalytics'
 import AdminLogs from '@/pages/AdminLogs'
 
+import HRDashboard from '@/hr/HRDashboard'
+
 // Auth guard wrapper
 const ProtectedRoute = ({ children }) => (
   <>
@@ -47,6 +49,8 @@ function Routings() {
           <Route path="admin-critical" element={<AdminCriticalCases />} />
           <Route path="analytics" element={<AdminAnalytics />} />
           <Route path="admin-logs" element={<AdminLogs />} />
+
+          <Route path="hr-dashboard" element={<HRDashboard />} />
 
         </Route>
 
