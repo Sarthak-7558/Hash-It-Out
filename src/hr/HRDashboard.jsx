@@ -5,7 +5,9 @@ import HROverviewCards from "./HROverviewCards";
 import TeamAnalyticsTable from "./TeamAnalyticsTable";
 import RiskDistributionChart from "./RiskDistributionChart";
 import HRTrendChart from "./HRTrendChart";
-import HRInsightCard from "./HRInsightCard";
+import HREmployeeTable from "./HREmployeeTable";
+import EmployeeDetailModal from "./EmployeeDetailModal";
+import { useState } from "react";
 
 export default function HRDashboard() {
   return (
@@ -22,17 +24,24 @@ function HRDashboardContent() {
     organizationBurnoutIndex,
     totalTeams,
     totalEmployees,
-    highRiskTeamsCount,
     teams,
     riskDistribution,
     trendData,
     rawProfiles,
   } = useHRData();
 
+  const [selectedEmployee, setSelectedEmployee] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleViewDetails = (employee) => {
+    setSelectedEmployee(employee);
+    setIsModalOpen(true);
+  };
+
   if (!user) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 space-y-6 text-slate-900">
-        <div className="w-16 h-16 bg-slate-50 border border-slate-200 rounded-full flex items-center justify-center text-slate-400">
+      <div className="flex flex-col items-center justify-center min-h-[60vh] p-12 space-y-6 text-white bg-slate-900 border border-slate-800 rounded-xl">
+        <div className="w-16 h-16 bg-slate-950 border border-slate-800 rounded-full flex items-center justify-center text-slate-500">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-8 w-8"
@@ -48,10 +57,10 @@ function HRDashboardContent() {
             />
           </svg>
         </div>
-        <p className="text-slate-400 font-medium tracking-tight text-lg">
+        <p className="text-white font-black tracking-tight text-xl">
           Identity verification required
         </p>
-        <p className="text-slate-600 text-sm max-w-xs text-center leading-relaxed">
+        <p className="text-slate-500 text-sm max-w-xs text-center leading-relaxed font-bold">
           Please authenticate with your corporate credentials to access the
           wellbeing portal.
         </p>
@@ -61,82 +70,99 @@ function HRDashboardContent() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center p-12 space-y-6 text-slate-900">
-        <div className="w-12 h-12 border-4 border-indigo-500/10 border-t-indigo-500 rounded-full animate-spin"></div>
-        <p className="text-indigo-400 font-medium animate-pulse tracking-wide italic">
+      <div className="flex flex-col items-center justify-center min-h-[60vh] p-12 space-y-6 text-white bg-slate-950">
+        <div className="w-10 h-10 border-4 border-indigo-500/10 border-t-indigo-500 rounded-full animate-spin"></div>
+        <p className="text-indigo-500 font-black animate-pulse tracking-widest uppercase text-xs">
           Aggregating organizational insights...
         </p>
       </div>
     );
   }
 
+  const highRiskEmployees = riskDistribution.High || 0;
+
   return (
-    <div className="p-6 space-y-8">
-      {/* Header Section */}
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-slate-100">
-        <div className="space-y-2">
-          <h1 className="text-3xl md:text-4xl font-black tracking-tighter text-slate-900">
-            Corporate <span className="text-indigo-500">Wellbeing</span>{" "}
-            Dashboard
-          </h1>
-          <p className="text-slate-500 text-lg font-medium leading-relaxed max-w-2xl">
-            High-level organizational mental health analytics and risk
-            trajectory monitoring.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-          <span className="px-5 py-2 bg-white text-slate-400 border border-slate-200 rounded-full text-xs font-bold uppercase tracking-[0.2em]">
-            HR Authority Panel
-          </span>
-        </div>
-      </header>
+    <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-indigo-500/30">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Header Section */}
+        <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-black text-white tracking-tight">
+              Corporate HR Dashboard
+            </h1>
+            <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px]">
+              Strategic organizational wellbeing & risk trajectory monitoring.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="px-4 py-1.5 bg-slate-900 text-slate-400 border border-slate-800 rounded-full text-[10px] font-black uppercase tracking-widest shadow-xl">
+              HR Authority Panel
+            </span>
+          </div>
+        </header>
 
-      {/* AI Insight Summary */}
-      <HRInsightCard
-        teams={teams}
-        organizationBurnoutIndex={organizationBurnoutIndex}
-        trendData={trendData}
-      />
+        {/* 1️⃣ Executive Overview (Compact Cards Row) */}
+        <section>
+          <HROverviewCards
+            organizationBurnoutIndex={organizationBurnoutIndex}
+            totalTeams={totalTeams}
+            totalEmployees={totalEmployees}
+            highRiskEmployees={highRiskEmployees}
+          />
+        </section>
 
-      {/* Overview Row */}
-      <section>
-        <HROverviewCards
-          organizationBurnoutIndex={organizationBurnoutIndex}
-          totalTeams={totalTeams}
-          totalEmployees={totalEmployees}
-        />
-      </section>
+        {/* 2️⃣ Organizational Insights (2 Column Grid) */}
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-2xl transition-all hover:border-slate-700">
+            <h3 className="text-[10px] font-black text-slate-500 mb-6 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+              Risk Distribution Chart
+            </h3>
+            <div className="h-[300px]">
+              <RiskDistributionChart data={riskDistribution} />
+            </div>
+          </div>
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-2xl transition-all hover:border-slate-700">
+            <h3 className="text-[10px] font-black text-slate-500 mb-6 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+              7-Day Burnout Trend
+            </h3>
+            <div className="h-[300px]">
+              <HRTrendChart data={trendData} />
+            </div>
+          </div>
+        </section>
 
-      {/* Risk Distribution Section */}
-      <section className="mt-8">
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-          <h3 className="text-lg font-semibold mb-6 text-slate-900">
-            Risk Distribution
-          </h3>
-          <RiskDistributionChart data={riskDistribution} />
-        </div>
-      </section>
-
-      {/* Team Analytics Section */}
-      <section className="mt-8">
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-          <h3 className="text-lg font-semibold mb-6 text-slate-900">
-            Team Analytics
-          </h3>
+        {/* 3️⃣ Team Analytics Section */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+              Team Analytics
+            </h3>
+          </div>
           <TeamAnalyticsTable teams={teams} rawProfiles={rawProfiles} />
-        </div>
-      </section>
+        </section>
 
-      {/* 7-Day Trend Section */}
-      <section className="mt-8">
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-          <h3 className="text-lg font-semibold mb-6 text-slate-900">
-            7-Day Burnout Trend
-          </h3>
-          <HRTrendChart data={trendData} />
-        </div>
-      </section>
+        {/* 4️⃣ Employee Directory Section */}
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+              Employee Directory
+            </h3>
+          </div>
+          <HREmployeeTable
+            employees={rawProfiles}
+            teams={teams}
+            onViewDetails={handleViewDetails}
+          />
+        </section>
+
+        {/* Drill-down Modal */}
+        <EmployeeDetailModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          employee={selectedEmployee}
+        />
+      </main>
     </div>
   );
 }

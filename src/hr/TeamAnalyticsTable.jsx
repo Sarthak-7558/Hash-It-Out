@@ -13,6 +13,10 @@ const TeamAnalyticsTable = ({ teams = [], rawProfiles = [] }) => {
       const members = rawProfiles.filter((p) => p.team_id === team.id);
       const memberCount = members.length;
 
+      const highRiskMembers = members.filter(
+        (p) => (p.wellbeing_scores?.[0]?.composite_score ?? 0) > 70,
+      ).length;
+
       const totalScore = members.reduce((sum, p) => {
         const score = p.wellbeing_scores?.[0]?.composite_score ?? 0;
         return sum + score;
@@ -23,20 +27,23 @@ const TeamAnalyticsTable = ({ teams = [], rawProfiles = [] }) => {
 
       let severity = {
         label: "Stable",
-        color: "text-emerald-500",
-        bg: "bg-emerald-500/10",
+        color: "text-emerald-600",
+        bg: "bg-emerald-50",
+        border: "border-emerald-100",
       };
       if (avgScore > 70) {
         severity = {
-          label: "High",
-          color: "text-rose-500",
-          bg: "bg-rose-500/10",
+          label: "Critical",
+          color: "text-rose-600",
+          bg: "bg-rose-50",
+          border: "border-rose-100",
         };
       } else if (avgScore >= 40) {
         severity = {
-          label: "Moderate",
-          color: "text-amber-500",
-          bg: "bg-amber-500/10",
+          label: "Elevated",
+          color: "text-amber-600",
+          bg: "bg-amber-50",
+          border: "border-amber-100",
         };
       }
 
@@ -44,6 +51,7 @@ const TeamAnalyticsTable = ({ teams = [], rawProfiles = [] }) => {
         ...team,
         memberCount,
         avgScore,
+        highRiskMembers,
         severity,
       };
     });
@@ -51,28 +59,31 @@ const TeamAnalyticsTable = ({ teams = [], rawProfiles = [] }) => {
 
   if (!teams.length) {
     return (
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center text-slate-500 italic shadow-lg">
+      <div className="bg-slate-900 border border-slate-800 rounded-xl p-12 text-center text-slate-500 italic shadow-sm">
         No teams registered in the organization.
       </div>
     );
   }
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-800 bg-slate-900/50">
-              <th className="py-5 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest">
+            <tr className="border-b border-slate-800 bg-slate-950/50">
+              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest">
                 Team Name
               </th>
-              <th className="py-5 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest text-center">
+              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest text-center">
                 Members
               </th>
-              <th className="py-5 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest text-center">
-                Burnout Score
+              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest text-center">
+                Avg Burnout
               </th>
-              <th className="py-5 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest text-right">
+              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest text-center">
+                High Risk Members
+              </th>
+              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest text-right">
                 Severity
               </th>
             </tr>
@@ -81,40 +92,51 @@ const TeamAnalyticsTable = ({ teams = [], rawProfiles = [] }) => {
             {tableData.map((team) => (
               <tr
                 key={team.id}
-                className="group hover:bg-slate-800/30 transition-colors duration-200"
+                className="group hover:bg-slate-800/40 transition-colors duration-200 cursor-pointer"
               >
-                <td className="py-5 px-6">
-                  <span className="font-semibold text-white tracking-tight group-hover:text-indigo-400 transition-colors">
+                <td className="py-4 px-6">
+                  <span className="font-bold text-white group-hover:text-indigo-400 transition-colors">
                     {team.name}
                   </span>
                 </td>
-                <td className="py-5 px-6 text-center">
-                  <span className="text-slate-300 font-medium">
+                <td className="py-4 px-6 text-center">
+                  <span className="text-slate-400 font-bold">
                     {team.memberCount}
                   </span>
                 </td>
-                <td className="py-5 px-6 text-center">
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="text-xl font-mono font-bold text-white leading-none">
-                      {team.avgScore}
-                    </span>
-                    <div className="w-16 h-1 bg-slate-800 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-1000 ${
-                          team.avgScore > 70
-                            ? "bg-rose-500"
-                            : team.avgScore >= 40
-                              ? "bg-amber-500"
-                              : "bg-emerald-500"
-                        }`}
-                        style={{ width: `${team.avgScore}%` }}
-                      />
-                    </div>
-                  </div>
-                </td>
-                <td className="py-5 px-6 text-right">
+                <td className="py-4 px-6 text-center">
                   <span
-                    className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter border border-current ${team.severity.bg} ${team.severity.color}`}
+                    className={`font-mono font-black ${
+                      team.avgScore > 70
+                        ? "text-rose-500"
+                        : team.avgScore >= 40
+                          ? "text-amber-500"
+                          : "text-emerald-500"
+                    }`}
+                  >
+                    {team.avgScore}
+                  </span>
+                </td>
+                <td className="py-4 px-6 text-center">
+                  <span
+                    className={`font-bold ${
+                      team.highRiskMembers > 0
+                        ? "text-rose-500"
+                        : "text-slate-500"
+                    }`}
+                  >
+                    {team.highRiskMembers}
+                  </span>
+                </td>
+                <td className="py-4 px-6 text-right">
+                  <span
+                    className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${
+                      team.avgScore > 70
+                        ? "bg-rose-500/10 text-rose-500 border-rose-500/20"
+                        : team.avgScore >= 40
+                          ? "bg-amber-500/10 text-amber-500 border-amber-500/20"
+                          : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
+                    }`}
                   >
                     {team.severity.label}
                   </span>
