@@ -10,14 +10,13 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-const EmployeeDetailModal = ({ isOpen, onClose, employee }) => {
+const EmployeeDetailModal = ({ isOpen, onClose, employee, onRecommend }) => {
   if (!isOpen || !employee) return null;
 
   const score = employee.wellbeing_scores?.[0] || {};
+  const riskScore = score.composite_score || 0;
 
-  // Mock trend data for individual employee (since we don't have individual history fetched specifically in this context)
-  // In a real app, you'd fetch this or pass it down.
-  // For now, let's create a small visual trend based on the current score.
+  // Mock trend data for individual employee
   const miniTrendData = [
     { day: "M", val: employee.score - 5 },
     { day: "T", val: employee.score + 2 },
@@ -84,20 +83,32 @@ const EmployeeDetailModal = ({ isOpen, onClose, employee }) => {
         {/* Content */}
         <div className="p-6 space-y-8">
           {/* Risk Score Pill */}
-          <div className="flex items-center justify-between p-4 bg-slate-800/50 rounded-xl border border-slate-800">
-            <span className="text-sm font-bold text-slate-400 uppercase tracking-wider text-[10px]">
-              Current Risk Score
-            </span>
-            <div className="flex items-baseline gap-1">
-              <span
-                className={`text-4xl font-black ${employee.score > 70 ? "text-rose-500" : "text-emerald-500"}`}
-              >
-                {employee.score}
+          <div className="flex flex-col items-start bg-slate-800/50 rounded-xl border border-slate-800 p-4">
+            <div className="w-full flex items-center justify-between">
+              <span className="text-sm font-bold text-slate-400 uppercase tracking-wider text-[10px]">
+                Current Risk Score
               </span>
-              <span className="text-slate-600 font-bold text-xs uppercase">
-                /100
-              </span>
+              <div className="flex items-baseline gap-1">
+                <span
+                  className={`text-4xl font-black ${employee.score > 70 ? "text-rose-500" : "text-emerald-500"}`}
+                >
+                  {employee.score}
+                </span>
+                <span className="text-slate-600 font-bold text-xs uppercase">
+                  /100
+                </span>
+              </div>
             </div>
+
+            {/* Recommend Intervention Button - Placement as requested */}
+            {riskScore > 70 && (
+              <button
+                onClick={() => onRecommend(employee)}
+                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm mt-4"
+              >
+                Recommend Intervention
+              </button>
+            )}
           </div>
 
           {/* Metrics Grid */}

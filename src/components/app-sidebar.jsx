@@ -5,8 +5,9 @@ import {
   Activity,
   ShieldAlert,
   ClipboardList,
+  Stethoscope,
   Settings,
-  Brain
+  Brain,
 } from "lucide-react";
 import { UserButton, SignedIn, useUser } from "@clerk/clerk-react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -21,6 +22,7 @@ export default function AppSidebar() {
     { title: "Users", url: "/app/admin-users", icon: Users },
     { title: "Analytics", url: "/app/analytics", icon: Activity },
     { title: "Critical", url: "/app/admin-critical", icon: ShieldAlert },
+    { title: "Interventions", url: "/app/hr-interventions", icon: Stethoscope },
     { title: "Logs", url: "/app/admin-logs", icon: ClipboardList },
   ];
 
@@ -28,11 +30,11 @@ export default function AppSidebar() {
     <div
       className="flex flex-col items-center h-full py-6 px-3 mr-2 gap-4 border-r border-slate-100 shadow-sm"
       style={{
-        width: "80px",
+        width: "72px",
         background: "#FFFFFF",
         position: "relative",
         flexShrink: 0,
-        zIndex: 40
+        zIndex: 40,
       }}
     >
       {/* Logo mark at top */}
@@ -55,7 +57,7 @@ export default function AppSidebar() {
       <div className="w-8 h-px bg-slate-100 shrink-0" />
 
       {/* Main nav icons */}
-      <nav className="flex flex-col items-center gap-6 flex-1 w-full mt-4">
+      <nav className="flex flex-col items-center gap-5 flex-1 w-full mt-4">
         {mainItems.map((item) => {
           const isActive = location.pathname === item.url;
           return (
@@ -68,9 +70,7 @@ export default function AppSidebar() {
                 width: "48px",
                 height: "48px",
                 borderRadius: "14px",
-                background: isActive
-                  ? "rgba(37,99,235,0.1)"
-                  : "transparent",
+                background: isActive ? "rgba(37,99,235,0.1)" : "transparent",
                 color: isActive ? "#2563eb" : "#94a3b8",
                 flexShrink: 0,
               }}

@@ -1,5 +1,6 @@
 import React from "react";
 import { useUser } from "@clerk/clerk-react";
+import { useNavigate } from "react-router-dom";
 import { HRDataProvider, useHRData } from "./HRDataContext";
 import HROverviewCards from "./HROverviewCards";
 import TeamAnalyticsTable from "./TeamAnalyticsTable";
@@ -7,6 +8,7 @@ import RiskDistributionChart from "./RiskDistributionChart";
 import HRTrendChart from "./HRTrendChart";
 import HREmployeeTable from "./HREmployeeTable";
 import EmployeeDetailModal from "./EmployeeDetailModal";
+import CreateSessionModal from "./CreateSessionModal";
 import { useState } from "react";
 
 export default function HRDashboard() {
@@ -19,6 +21,7 @@ export default function HRDashboard() {
 
 function HRDashboardContent() {
   const { user } = useUser();
+  const navigate = useNavigate();
   const {
     loading,
     organizationBurnoutIndex,
@@ -33,9 +36,19 @@ function HRDashboardContent() {
   const [selectedEmployee, setSelectedEmployee] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  // Intervention Modal State
+  const [isInterventionModalOpen, setIsInterventionModalOpen] = useState(false);
+  const [prefilledEmployee, setPrefilledEmployee] = useState(null);
+
   const handleViewDetails = (employee) => {
     setSelectedEmployee(employee);
     setIsModalOpen(true);
+  };
+
+  const handleRecommendIntervention = (employee) => {
+    setPrefilledEmployee(employee);
+    setIsModalOpen(false); // Close the detail modal
+    setIsInterventionModalOpen(true); // Open the intervention modal
   };
 
   if (!user) {
@@ -99,6 +112,12 @@ function HRDashboardContent() {
             <span className="px-4 py-1.5 bg-slate-900 text-slate-400 border border-slate-800 rounded-full text-[10px] font-black uppercase tracking-widest shadow-xl">
               HR Authority Panel
             </span>
+            <button
+              onClick={() => navigate("/app/hr-interventions")}
+              className="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-xs font-bold tracking-wide shadow-lg transition-all"
+            >
+              Manage Interventions
+            </button>
           </div>
         </header>
 
@@ -161,6 +180,20 @@ function HRDashboardContent() {
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           employee={selectedEmployee}
+          onRecommend={handleRecommendIntervention}
+        />
+
+        <CreateSessionModal
+          isOpen={isInterventionModalOpen}
+          onClose={() => {
+            setIsInterventionModalOpen(false);
+            setPrefilledEmployee(null);
+          }}
+          refreshSessions={() => {
+            // In HRDashboard, this might not have a direct refreshSessions
+            // but we call it to satisfy the prop and future-proof.
+          }}
+          prefilledEmployee={prefilledEmployee}
         />
       </main>
     </div>
