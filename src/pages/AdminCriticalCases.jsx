@@ -49,3 +49,4 @@ const AdminCriticalCases = () => {
 };
 
 export default AdminCriticalCases;
+

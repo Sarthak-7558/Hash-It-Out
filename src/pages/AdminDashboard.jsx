@@ -121,7 +121,7 @@ const AdminDashboard = () => {
               Admin Insights
             </h1>
             <p className="text-slate-500 mt-1 font-medium">
-              Real-time student risk monitoring.
+              Real-time risk monitoring.
             </p>
           </div>
         </div>

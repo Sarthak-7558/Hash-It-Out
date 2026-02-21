@@ -280,7 +280,7 @@ const Landing = () => {
             <div className="w-9 h-9 bg-gradient-to-br from-violet-600 to-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-violet-500/30">
               <Brain className="w-5 h-5 text-white" />
             </div>
-            <span className="text-white font-bold text-xl tracking-tight">MindGuard</span>
+            <span className="text-white font-bold text-xl tracking-tight">MindFlow</span>
           </div>
 
           <div className="hidden md:flex items-center gap-8">
@@ -728,7 +728,7 @@ const Landing = () => {
             <div className="w-8 h-8 bg-gradient-to-br from-violet-600 to-blue-600 rounded-xl flex items-center justify-center">
               <Brain className="w-4 h-4 text-white" />
             </div>
-            <span className="text-white font-bold text-lg">MindGuard</span>
+            <span className="text-white font-bold text-lg">MindFlow</span>
             <span className="text-slate-600 text-sm ml-2">· AI Mental Health Platform</span>
           </div>
           <div className="text-slate-600 text-sm text-center">

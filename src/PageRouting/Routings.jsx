@@ -15,7 +15,7 @@ import AdminAnalytics from '@/pages/AdminAnalytics'
 import AdminLogs from '@/pages/AdminLogs'
 
 import HRDashboard from '@/hr/HRDashboard'
-import InterventionsPage from "@/hr/InterventionsPage";
+import InterventionsPage from "@/hr/InterventionsPage"
 
 // Auth guard wrapper
 const ProtectedRoute = ({ children }) => (

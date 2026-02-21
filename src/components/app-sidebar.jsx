@@ -6,7 +6,6 @@ import {
   ShieldAlert,
   ClipboardList,
   Stethoscope,
-  Settings,
   Brain,
 } from "lucide-react";
 import { UserButton, SignedIn, useUser } from "@clerk/clerk-react";
@@ -22,8 +21,9 @@ export default function AppSidebar() {
     { title: "Users", url: "/app/admin-users", icon: Users },
     { title: "Analytics", url: "/app/analytics", icon: Activity },
     { title: "Critical", url: "/app/admin-critical", icon: ShieldAlert },
-    { title: "Interventions", url: "/app/hr-interventions", icon: Stethoscope },
     { title: "Logs", url: "/app/admin-logs", icon: ClipboardList },
+    { title: "Interventions", url: "/app/hr-dashboard", icon: Stethoscope },
+    
   ];
 
   return (
@@ -97,7 +97,7 @@ export default function AppSidebar() {
       {/* Bottom section: account + settings */}
       <div className="flex flex-col items-center gap-4 mb-2">
         {/* Settings */}
-        <button
+        {/* <button
           title="Settings"
           className="flex items-center justify-center transition-all text-slate-400 hover:text-slate-600 hover:bg-slate-50"
           style={{
@@ -107,7 +107,7 @@ export default function AppSidebar() {
           }}
         >
           <Settings size={22} strokeWidth={2} />
-        </button>
+        </button> */}
 
         {/* Clerk user avatar */}
         <div
