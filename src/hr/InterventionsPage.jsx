@@ -108,10 +108,10 @@ const InterventionsPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin"></div>
-          <p className="text-slate-400 font-medium animate-pulse">
+          <div className="w-8 h-8 border-4 border-blue-600/10 border-t-blue-600 rounded-full animate-spin"></div>
+          <p className="text-slate-500 font-medium animate-pulse">
             Loading intervention data...
           </p>
         </div>
@@ -120,15 +120,15 @@ const InterventionsPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
       <div className="max-w-6xl mx-auto px-6 py-10">
         {/* Header Column */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
           <div className="space-y-1">
-            <h1 className="text-3xl font-black tracking-tight text-white">
+            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
               Intervention Management
             </h1>
-            <p className="text-slate-400 text-sm">
+            <p className="text-slate-500 text-sm font-medium">
               Manage therapy sessions and monitor high-risk employees
             </p>
           </div>
@@ -205,8 +205,8 @@ const InterventionsPage = () => {
 
 // Compact Stat Card Internal Component
 const StatCard = ({ label, value, iconColor }) => (
-  <div className="bg-slate-800 p-5 rounded-xl border border-slate-700/50 hover:border-slate-600 transition-colors group">
-    <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2 group-hover:text-slate-300 transition-colors">
+  <div className="bg-white p-5 rounded-xl border border-slate-200 hover:border-blue-600/20 transition-all shadow-sm group">
+    <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-2 group-hover:text-slate-900 transition-colors">
       {label}
     </p>
     <p className={`text-2xl font-black tracking-tight ${iconColor}`}>{value}</p>

@@ -44,30 +44,30 @@ const HROverviewCards = ({
       {metrics.map((item, index) => (
         <div
           key={index}
-          className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-sm hover:border-indigo-500/50 transition-all duration-300 group"
+          className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-blue-600/20 transition-all duration-300 group"
         >
           <div className="flex justify-between items-start mb-2">
-            <span className="text-xs font-black text-slate-500 uppercase tracking-widest group-hover:text-slate-400 transition-colors">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
               {item.label}
             </span>
           </div>
 
           <div className="flex items-baseline gap-1">
             <span
-              className={`text-3xl font-black tracking-tight ${
-                item.highlight ? "text-rose-500" : "text-white"
+              className={`text-3xl font-extrabold tracking-tight ${
+                item.highlight ? "text-rose-600" : "text-slate-900"
               }`}
             >
               {item.value}
             </span>
             {item.suffix && (
-              <span className="text-slate-600 text-sm font-bold">
+              <span className="text-slate-400 text-sm font-bold">
                 {item.suffix}
               </span>
             )}
           </div>
 
-          <p className="text-slate-500 text-[10px] font-bold mt-2 uppercase tracking-tight">
+          <p className="text-slate-400 text-[10px] font-bold mt-2 uppercase tracking-tight">
             {item.description}
           </p>
         </div>

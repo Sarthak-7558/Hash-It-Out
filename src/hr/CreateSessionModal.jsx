@@ -165,13 +165,15 @@ const CreateSessionModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 backdrop-blur-sm p-4">
-      <div className="bg-slate-900 w-full max-w-lg rounded-xl p-6 shadow-2xl border border-slate-800 animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 bg-slate-900/40 flex items-center justify-center z-50 backdrop-blur-[2px] p-4">
+      <div className="bg-white w-full max-w-lg rounded-xl p-6 shadow-xl border border-slate-200 animate-in fade-in zoom-in duration-200">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-white">Schedule New Session</h2>
+          <h2 className="text-xl font-extrabold text-slate-900">
+            Schedule New Session
+          </h2>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white transition-colors"
+            className="text-slate-400 hover:text-slate-600 transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -202,7 +204,7 @@ const CreateSessionModal = ({
               name="title"
               value={formData.title}
               onChange={handleChange}
-              className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all font-medium"
               placeholder="e.g., Weekly Counseling"
             />
           </div>
@@ -218,7 +220,7 @@ const CreateSessionModal = ({
                 name="session_type"
                 value={formData.session_type}
                 onChange={handleChange}
-                className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
               >
                 <option value="INDIVIDUAL">INDIVIDUAL</option>
                 <option value="TEAM">TEAM</option>
@@ -240,7 +242,7 @@ const CreateSessionModal = ({
                   name="target_id"
                   value={formData.target_id}
                   onChange={handleChange}
-                  className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed font-medium"
                 >
                   <option value="">Select Employee</option>
                   {employees.map((emp) => (
@@ -255,7 +257,7 @@ const CreateSessionModal = ({
                   name="target_id"
                   value={formData.target_id}
                   onChange={handleChange}
-                  className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all font-medium"
                 >
                   <option value="">Select Team</option>
                   {teams.map((t) => (
@@ -265,7 +267,7 @@ const CreateSessionModal = ({
                   ))}
                 </select>
               ) : (
-                <div className="w-full bg-slate-800/50 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-slate-400">
+                <div className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-500 font-medium">
                   Entire Organization
                 </div>
               )}
@@ -284,7 +286,7 @@ const CreateSessionModal = ({
                 name="scheduled_at"
                 value={formData.scheduled_at}
                 onChange={handleChange}
-                className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all font-medium"
               />
             </div>
 
@@ -298,7 +300,7 @@ const CreateSessionModal = ({
                 name="therapist_id"
                 value={formData.therapist_id}
                 onChange={handleChange}
-                className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all font-medium"
               >
                 <option value="">Select Therapist</option>
                 {therapists.map((th) => (
@@ -320,17 +322,17 @@ const CreateSessionModal = ({
               value={formData.description}
               onChange={handleChange}
               rows={3}
-              className="w-full bg-slate-800 border border-slate-700/50 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all resize-none"
+              className="w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all resize-none font-medium"
               placeholder="Session agenda or notes..."
             />
           </div>
 
           {/* 7️⃣ Submit button */}
-          <div className="flex justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 text-sm font-medium text-slate-400 hover:text-white transition-colors"
+              className="px-5 py-2 text-sm font-bold text-slate-400 hover:text-slate-600 transition-colors"
             >
               Cancel
             </button>

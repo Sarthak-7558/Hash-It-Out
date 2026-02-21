@@ -33,13 +33,13 @@ export default function RiskDistributionChart({
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-900 border border-slate-800 p-3 rounded-2xl shadow-2xl backdrop-blur-md">
-          <p className="text-slate-400 text-[10px] font-black uppercase tracking-wider mb-1 px-1">
+        <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-lg">
+          <p className="text-slate-500 text-[10px] font-bold uppercase tracking-wider mb-1 px-1">
             {payload[0].payload.name} Severity
           </p>
-          <p className="text-white text-xl font-black leading-none px-1">
+          <p className="text-slate-900 text-xl font-extrabold leading-none px-1">
             {payload[0].value}{" "}
-            <span className="text-[11px] text-slate-500 font-bold uppercase tracking-tighter">
+            <span className="text-[11px] text-slate-400 font-bold uppercase tracking-tighter">
               Users
             </span>
           </p>
@@ -50,7 +50,7 @@ export default function RiskDistributionChart({
   };
 
   return (
-    <div className="h-[300px] w-full bg-slate-900/50 rounded-2xl border border-slate-800/60 p-4 transition-all hover:bg-slate-900/80 shadow-inner">
+    <div className="h-[300px] w-full p-4">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={chartData}
@@ -59,8 +59,8 @@ export default function RiskDistributionChart({
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="#1e293b"
-            opacity={0.5}
+            stroke="#E5E7EB"
+            opacity={0.8}
           />
           <XAxis
             dataKey="name"
@@ -76,7 +76,7 @@ export default function RiskDistributionChart({
           />
           <Tooltip
             content={<CustomTooltip />}
-            cursor={{ fill: "#1e293b", opacity: 0.4 }}
+            cursor={{ fill: "#F8FAFC", opacity: 0.8 }}
           />
           <Bar
             dataKey="value"

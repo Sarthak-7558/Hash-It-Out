@@ -29,15 +29,14 @@ const HREmployeeTable = ({ employees = [], teams = [], onViewDetails }) => {
       .map((emp) => {
         const score = emp.wellbeing_scores?.[0]?.composite_score ?? 0;
         let riskLevel = "Stable";
-        let colorClass =
-          "text-emerald-500 bg-emerald-500/10 border-emerald-500/20";
+        let colorClass = "text-emerald-700 bg-emerald-50 border-emerald-100";
 
         if (score > 70) {
           riskLevel = "High";
-          colorClass = "text-rose-500 bg-rose-500/10 border-rose-500/20";
+          colorClass = "text-rose-700 bg-rose-50 border-rose-100";
         } else if (score >= 40) {
           riskLevel = "Medium";
-          colorClass = "text-amber-500 bg-amber-500/10 border-amber-500/20";
+          colorClass = "text-amber-700 bg-amber-50 border-amber-100";
         }
 
         return {
@@ -51,15 +50,15 @@ const HREmployeeTable = ({ employees = [], teams = [], onViewDetails }) => {
   }, [employees, searchTerm, highRiskOnly, teamMap]);
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
       {/* Table Header / Controls */}
-      <div className="p-4 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/50">
+      <div className="p-4 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white">
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             type="text"
             placeholder="Search employee name..."
-            className="w-full pl-10 pr-4 py-2 bg-slate-950 border border-slate-800 rounded-lg text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/10 focus:border-blue-600 transition-all"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -68,8 +67,8 @@ const HREmployeeTable = ({ employees = [], teams = [], onViewDetails }) => {
           onClick={() => setHighRiskOnly(!highRiskOnly)}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all border ${
             highRiskOnly
-              ? "bg-rose-500/10 border-rose-500/30 text-rose-500"
-              : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+              ? "bg-rose-50 border-rose-200 text-rose-700"
+              : "bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300"
           }`}
         >
           <Filter className="w-4 h-4" />
@@ -81,8 +80,8 @@ const HREmployeeTable = ({ employees = [], teams = [], onViewDetails }) => {
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-800 bg-slate-950/50">
-              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest">
+            <tr className="border-b border-slate-200 bg-slate-50">
+              <th className="py-4 px-6 text-xs font-bold text-slate-500 uppercase tracking-widest">
                 Name
               </th>
               <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest">
@@ -94,32 +93,32 @@ const HREmployeeTable = ({ employees = [], teams = [], onViewDetails }) => {
               <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest text-center">
                 Level
               </th>
-              <th className="py-4 px-6 text-xs font-black text-slate-500 uppercase tracking-widest text-right">
+              <th className="py-4 px-6 text-xs font-bold text-slate-500 uppercase tracking-widest text-right">
                 Action
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/50">
+          <tbody className="divide-y divide-slate-100">
             {filteredEmployees.length > 0 ? (
               filteredEmployees.map((emp) => (
                 <tr
                   key={emp.id}
-                  className="group hover:bg-slate-800/40 transition-colors duration-200"
+                  className="group hover:bg-[#F8FAFC] transition-colors duration-200"
                 >
                   <td className="py-4 px-6">
-                    <span className="font-bold text-white group-hover:text-indigo-400 transition-colors">
+                    <span className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                       {emp.full_name}
                     </span>
                   </td>
-                  <td className="py-4 px-6 text-sm text-slate-400 font-medium">
+                  <td className="py-4 px-6 text-sm text-slate-500 font-medium">
                     {emp.teamName}
                   </td>
-                  <td className="py-4 px-6 text-center font-mono font-black text-slate-300">
+                  <td className="py-4 px-6 text-center font-mono font-bold text-slate-600">
                     {emp.score}
                   </td>
                   <td className="py-4 px-6 text-center">
                     <span
-                      className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border ${emp.colorClass}`}
+                      className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest border ${emp.colorClass}`}
                     >
                       {emp.riskLevel}
                     </span>
@@ -127,7 +126,7 @@ const HREmployeeTable = ({ employees = [], teams = [], onViewDetails }) => {
                   <td className="py-4 px-6 text-right">
                     <button
                       onClick={() => onViewDetails && onViewDetails(emp)}
-                      className="p-2 hover:bg-indigo-500/10 text-slate-500 hover:text-indigo-400 rounded-lg transition-all transform hover:scale-110"
+                      className="p-2 hover:bg-blue-50 text-slate-400 hover:text-blue-600 rounded-lg transition-all transform hover:scale-110"
                     >
                       <Eye className="w-4 h-4" />
                     </button>

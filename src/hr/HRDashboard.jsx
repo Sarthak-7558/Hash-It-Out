@@ -53,8 +53,8 @@ function HRDashboardContent() {
 
   if (!user) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] p-12 space-y-6 text-white bg-slate-900 border border-slate-800 rounded-xl">
-        <div className="w-16 h-16 bg-slate-950 border border-slate-800 rounded-full flex items-center justify-center text-slate-500">
+      <div className="flex flex-col items-center justify-center min-h-[60vh] p-12 space-y-6 text-slate-900 bg-white border border-slate-200 rounded-xl shadow-sm">
+        <div className="w-16 h-16 bg-slate-50 border border-slate-200 rounded-full flex items-center justify-center text-slate-400">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="h-8 w-8"
@@ -70,10 +70,10 @@ function HRDashboardContent() {
             />
           </svg>
         </div>
-        <p className="text-white font-black tracking-tight text-xl">
+        <p className="text-slate-900 font-bold tracking-tight text-xl">
           Identity verification required
         </p>
-        <p className="text-slate-500 text-sm max-w-xs text-center leading-relaxed font-bold">
+        <p className="text-slate-500 text-sm max-w-xs text-center leading-relaxed">
           Please authenticate with your corporate credentials to access the
           wellbeing portal.
         </p>
@@ -83,9 +83,9 @@ function HRDashboardContent() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] p-12 space-y-6 text-white bg-slate-950">
-        <div className="w-10 h-10 border-4 border-indigo-500/10 border-t-indigo-500 rounded-full animate-spin"></div>
-        <p className="text-indigo-500 font-black animate-pulse tracking-widest uppercase text-xs">
+      <div className="flex flex-col items-center justify-center min-h-[60vh] p-12 space-y-6 text-slate-900 bg-[#F8FAFC]">
+        <div className="w-10 h-10 border-4 border-blue-600/10 border-t-blue-600 rounded-full animate-spin"></div>
+        <p className="text-blue-600 font-bold animate-pulse tracking-widest uppercase text-xs">
           Aggregating organizational insights...
         </p>
       </div>
@@ -95,12 +95,12 @@ function HRDashboardContent() {
   const highRiskEmployees = riskDistribution.High || 0;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-indigo-500/30">
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600/10">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Header Section */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-2">
           <div className="space-y-1">
-            <h1 className="text-2xl font-black text-white tracking-tight">
+            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
               Corporate HR Dashboard
             </h1>
             <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px]">
@@ -108,13 +108,13 @@ function HRDashboardContent() {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="px-4 py-1.5 bg-slate-900 text-slate-400 border border-slate-800 rounded-full text-[10px] font-black uppercase tracking-widest shadow-xl">
+            <div className="h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="px-4 py-1.5 bg-white text-slate-600 border border-slate-200 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-sm">
               HR Authority Panel
             </span>
             <button
               onClick={() => navigate("/app/hr-interventions")}
-              className="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-xs font-bold tracking-wide shadow-lg transition-all"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold tracking-wide shadow-sm transition-all"
             >
               Manage Interventions
             </button>
@@ -133,16 +133,16 @@ function HRDashboardContent() {
 
         {/* 2️⃣ Organizational Insights (2 Column Grid) */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-2xl transition-all hover:border-slate-700">
-            <h3 className="text-[10px] font-black text-slate-500 mb-6 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-[10px] font-black text-slate-500 mb-6 uppercase tracking-[0.2em] border-l-2 border-blue-600 pl-3">
               Risk Distribution Chart
             </h3>
             <div className="h-[300px]">
               <RiskDistributionChart data={riskDistribution} />
             </div>
           </div>
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 shadow-2xl transition-all hover:border-slate-700">
-            <h3 className="text-[10px] font-black text-slate-500 mb-6 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+            <h3 className="text-[10px] font-black text-slate-500 mb-6 uppercase tracking-[0.2em] border-l-2 border-blue-600 pl-3">
               7-Day Burnout Trend
             </h3>
             <div className="h-[300px]">
@@ -154,7 +154,7 @@ function HRDashboardContent() {
         {/* 3️⃣ Team Analytics Section */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-l-2 border-blue-600 pl-3">
               Team Analytics
             </h3>
           </div>
@@ -164,7 +164,7 @@ function HRDashboardContent() {
         {/* 4️⃣ Employee Directory Section */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-l-2 border-indigo-500 pl-3">
+            <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] border-l-2 border-blue-600 pl-3">
               Employee Directory
             </h3>
           </div>

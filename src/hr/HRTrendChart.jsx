@@ -16,22 +16,18 @@ import {
  * @param {Array} data - Array of objects [{ date: string, avgRisk: number }]
  */
 const HRTrendChart = ({ data = [] }) => {
-  if (!data || data.length === 0) {
-    return (
-      <div className="h-[300px] flex items-center justify-center bg-slate-900/50 rounded-2xl border border-slate-800/50">
-        <p className="text-slate-500 font-medium italic tracking-tight">
-          No historical data available
-        </p>
-      </div>
-    );
-  }
+  <div className="h-[300px] flex items-center justify-center bg-[#F8FAFC] rounded-2xl border border-slate-200">
+    <p className="text-slate-400 font-medium italic tracking-tight">
+      No historical data available
+    </p>
+  </div>;
 
   // Custom high-end tooltip
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-900 border border-slate-800 p-3 rounded-2xl shadow-2xl backdrop-blur-md">
-          <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">
+        <div className="bg-white border border-slate-200 p-3 rounded-xl shadow-lg">
+          <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mb-1">
             {new Date(payload[0].payload.date).toLocaleDateString("en-US", {
               month: "short",
               day: "numeric",
@@ -39,10 +35,10 @@ const HRTrendChart = ({ data = [] }) => {
             })}
           </p>
           <div className="flex items-center gap-2">
-            <span className="text-white text-xl font-black">
+            <span className="text-slate-900 text-xl font-extrabold">
               {payload[0].value}
             </span>
-            <span className="text-indigo-400 text-[10px] font-bold uppercase">
+            <span className="text-blue-600 text-[10px] font-bold uppercase">
               Avg Risk
             </span>
           </div>
@@ -62,8 +58,8 @@ const HRTrendChart = ({ data = [] }) => {
           <CartesianGrid
             strokeDasharray="3 3"
             vertical={false}
-            stroke="#1e293b"
-            opacity={0.3}
+            stroke="#E5E7EB"
+            opacity={0.8}
           />
           <XAxis
             dataKey="date"
@@ -89,13 +85,13 @@ const HRTrendChart = ({ data = [] }) => {
           <Line
             type="monotone"
             dataKey="avgRisk"
-            stroke="#6366f1" // Indigo-500
+            stroke="#2563EB" // Professional Blue
             strokeWidth={3}
-            dot={{ r: 4, fill: "#6366f1", strokeWidth: 2, stroke: "#ffffff" }}
+            dot={{ r: 4, fill: "#2563EB", strokeWidth: 2, stroke: "#ffffff" }}
             activeDot={{
               r: 6,
               fill: "#ffffff",
-              stroke: "#6366f1",
+              stroke: "#2563EB",
               strokeWidth: 3,
             }}
             animationDuration={1500}

@@ -3,16 +3,18 @@ import React from "react";
 const SessionsTable = ({ sessions, onRefresh, onComplete, onCancel }) => {
   if (!sessions || sessions.length === 0) {
     return (
-      <div className="bg-slate-800/50 border border-slate-700/50 rounded-xl p-10 text-center">
-        <p className="text-slate-400">No sessions scheduled.</p>
+      <div className="bg-white border border-slate-200 rounded-xl p-10 text-center shadow-sm">
+        <p className="text-slate-400 font-medium italic">
+          No sessions scheduled.
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto bg-slate-800/50 border border-slate-700/50 rounded-xl">
+    <div className="overflow-x-auto bg-white border border-slate-200 rounded-xl shadow-sm">
       <table className="w-full text-left text-sm">
-        <thead className="bg-slate-900/50 text-slate-400 uppercase text-[10px] font-bold tracking-widest border-b border-slate-700/50">
+        <thead className="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold tracking-widest border-b border-slate-200">
           <tr>
             <th className="px-6 py-4">Session Date</th>
             <th className="px-6 py-4">Therapist</th>
@@ -21,20 +23,20 @@ const SessionsTable = ({ sessions, onRefresh, onComplete, onCancel }) => {
             <th className="px-6 py-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-700/50">
+        <tbody className="divide-y divide-slate-100">
           {sessions.map((session) => (
             <tr
               key={session.id}
-              className="hover:bg-slate-700/30 transition-colors"
+              className="hover:bg-[#F8FAFC] transition-colors"
             >
-              <td className="px-6 py-4 whitespace-nowrap">
+              <td className="px-6 py-4 whitespace-nowrap font-medium text-slate-600">
                 {new Date(session.scheduled_at).toLocaleString()}
               </td>
-              <td className="px-6 py-4">
+              <td className="px-6 py-4 font-bold text-slate-700">
                 {session.therapist_assignments?.[0]?.therapists?.name ||
                   "Unassigned"}
               </td>
-              <td className="px-6 py-4 text-slate-200">
+              <td className="px-6 py-4 text-slate-900 font-extrabold">
                 {(() => {
                   const participant = session.session_participants?.[0];
                   let targetName = "—";
@@ -56,12 +58,12 @@ const SessionsTable = ({ sessions, onRefresh, onComplete, onCancel }) => {
               </td>
               <td className="px-6 py-4">
                 <span
-                  className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
                     session.status === "SCHEDULED"
-                      ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+                      ? "bg-blue-50 text-blue-700 border-blue-100"
                       : session.status === "COMPLETED"
-                        ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                        : "bg-rose-500/10 text-rose-400 border border-rose-500/20"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-100"
+                        : "bg-rose-50 text-rose-700 border-rose-100"
                   }`}
                 >
                   {session.status}
@@ -72,13 +74,13 @@ const SessionsTable = ({ sessions, onRefresh, onComplete, onCancel }) => {
                   <>
                     <button
                       onClick={() => onComplete(session.id)}
-                      className="text-emerald-400 hover:text-emerald-300 text-xs font-bold transition-colors"
+                      className="text-emerald-600 hover:text-emerald-800 text-xs font-bold transition-colors"
                     >
                       Complete
                     </button>
                     <button
                       onClick={() => onCancel(session.id)}
-                      className="text-rose-400 hover:text-rose-300 text-xs font-bold transition-colors"
+                      className="text-rose-600 hover:text-rose-800 text-xs font-bold transition-colors"
                     >
                       Cancel
                     </button>
