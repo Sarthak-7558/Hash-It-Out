@@ -15,7 +15,7 @@ const TopNavbar = () => {
 
             {/* Logo */}
             <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-sm">
+                <div className="w-7 h-7 bg-blue-600 rounded-lg flex items-center justify-center text-white shadow-sm">
                     <Brain className="w-5 h-5" />
                 </div>
                 <span className="text-slate-900 font-bold text-lg hidden md:block tracking-tight">
@@ -65,3 +65,6 @@ const TopNavbar = () => {
 };
 
 export default TopNavbar;
+
+
+
