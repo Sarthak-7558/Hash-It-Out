@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { UserButton, SignedIn, useUser } from "@clerk/clerk-react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { cn } from "@/lib/utils";
 
 export default function AppSidebar() {
   const location = useLocation();
@@ -23,113 +24,97 @@ export default function AppSidebar() {
     { title: "Critical", url: "/app/admin-critical", icon: ShieldAlert },
     { title: "Logs", url: "/app/admin-logs", icon: ClipboardList },
     { title: "Interventions", url: "/app/hr-dashboard", icon: Stethoscope },
-    
+
   ];
 
   return (
     <div
-      className="flex flex-col items-center h-full py-6 px-3 mr-2 gap-4 border-r border-slate-100 shadow-sm"
+      className="flex flex-col h-full py-8 px-4 gap-6  transition-all duration-300"
       style={{
-        width: "72px",
-        background: "#FFFFFF",
+        width: "200px",
+        background: "#2c1a0e",
         position: "relative",
         flexShrink: 0,
         zIndex: 40,
       }}
     >
-      {/* Logo mark at top */}
+      {/* Brand Section */}
       <div
         onClick={() => navigate("/")}
-        className="flex items-center justify-center mb-4 cursor-pointer group"
-        style={{
-          width: "48px",
-          height: "48px",
-          borderRadius: "16px",
-          background: "linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)",
-          boxShadow: "0 4px 12px rgba(37,99,235,0.2)",
-          flexShrink: 0,
-        }}
+        className="flex items-center gap-3 px-2 mb-4 cursor-pointer group"
       >
-        <Brain className="w-6 h-6 text-white group-hover:scale-110 transition-transform" />
+        <div
+          className="flex items-center justify-center shrink-0"
+          style={{
+            width: "42px",
+            height: "42px",
+            borderRadius: "12px",
+            background: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+            boxShadow: "0 4px 12px rgba(245,158,11,0.2)",
+          }}
+        >
+          <Brain className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
+        </div>
+        <div className="flex flex-col text-white">
+          <span className="text-lg font-bold tracking-tight leading-none">MindFlow</span>
+          <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest mt-1">Admin Portal</span>
+        </div>
       </div>
 
-      {/* Divider */}
-      <div className="w-8 h-px bg-slate-100 shrink-0" />
-
-      {/* Main nav icons */}
-      <nav className="flex flex-col items-center gap-5 flex-1 w-full mt-4">
+      {/* Main nav items */}
+      <nav className="flex flex-col gap-1.5 flex-1 w-full">
         {mainItems.map((item) => {
           const isActive = location.pathname === item.url;
           return (
             <button
               key={item.title}
               onClick={() => navigate(item.url)}
-              title={item.title}
-              className="flex items-center justify-center transition-all relative group"
-              style={{
-                width: "48px",
-                height: "48px",
-                borderRadius: "14px",
-                background: isActive ? "rgba(37,99,235,0.1)" : "transparent",
-                color: isActive ? "#2563eb" : "#94a3b8",
-                flexShrink: 0,
-              }}
+              className={cn(
+                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative",
+                isActive
+                  ? "bg-white/10 text-white"
+                  : "text-stone-400 hover:bg-white/5 hover:text-stone-100"
+              )}
             >
-              <item.icon size={22} strokeWidth={isActive ? 2.5 : 2} />
+              <item.icon
+                size={20}
+                strokeWidth={isActive ? 2.5 : 2}
+                className={cn("shrink-0", isActive ? "text-amber-500" : "text-stone-500 group-hover:text-stone-300")}
+              />
+              <span className={cn(
+                "font-medium tracking-tight",
+                isActive ? "text-white" : "text-stone-400 group-hover:text-stone-100"
+              )}>
+                {item.title}
+              </span>
 
               {isActive && (
-                <div className="absolute right-[-14px] w-1 h-6 bg-blue-600 rounded-l-full" />
-              )}
-
-              {!isActive && (
-                <div className="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-50">
-                  {item.title}
-                </div>
+                <div className="absolute right-2 w-1.5 h-1.5 bg-amber-500 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
               )}
             </button>
           );
         })}
       </nav>
 
-      {/* Divider */}
-      <div className="w-8 h-px bg-slate-100 shrink-0" />
-
-      {/* Bottom section: account + settings */}
-      <div className="flex flex-col items-center gap-4 mb-2">
-        {/* Settings */}
-        {/* <button
-          title="Settings"
-          className="flex items-center justify-center transition-all text-slate-400 hover:text-slate-600 hover:bg-slate-50"
-          style={{
-            width: "48px",
-            height: "48px",
-            borderRadius: "14px",
-          }}
-        >
-          <Settings size={22} strokeWidth={2} />
-        </button> */}
-
-        {/* Clerk user avatar */}
-        <div
-          className="flex items-center justify-center"
-          style={{
-            width: "48px",
-            height: "48px",
-            borderRadius: "14px",
-          }}
-        >
-          <SignedIn>
+      {/* Bottom section: account */}
+      <div className="mt-auto pt-6 border-t border-white/10">
+        <SignedIn>
+          <div className="flex items-center gap-3 px-2 py-2 rounded-2xl bg-white/5">
             <UserButton
               afterSignOutUrl="/"
               appearance={{
                 elements: {
-                  userButtonAvatarBox: "w-8 h-8",
+                  userButtonAvatarBox: "w-9 h-9",
                   userButtonTrigger: "focus:shadow-none",
                 },
               }}
             />
-          </SignedIn>
-        </div>
+            <div className="flex flex-col min-w-0">
+              <span className="text-sm font-semibold text-stone-100 truncate">Admin Settings</span>
+              <span className="text-[11px] text-stone-500 truncate">Manage account</span>
+            </div>
+          </div>
+        </SignedIn>
       </div>
     </div>
   );

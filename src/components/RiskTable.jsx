@@ -2,12 +2,7 @@ import React from 'react';
 import RiskBadge from './RiskBadge';
 import { Eye } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-export function cn(...inputs) {
-    return twMerge(clsx(inputs));
-}
+import { cn } from "@/lib/utils";
 
 const RiskTable = ({ data, variant = 'dark' }) => {
     const navigate = useNavigate();
@@ -16,26 +11,26 @@ const RiskTable = ({ data, variant = 'dark' }) => {
     return (
         <div
             className={cn(
-                "rounded-2xl shadow-xl overflow-hidden flex flex-col h-full border",
-                isLight ? "bg-white border-slate-200" : "bg-slate-900 border-slate-800"
+                "rounded-[32px] shadow-[0_8px_30px_rgb(0,0,0,0.02)] overflow-hidden flex flex-col h-full border transition-all duration-300",
+                isLight ? "bg-white/80 backdrop-blur-sm border-slate-100" : "bg-slate-900 border-slate-800"
             )}
         >
             <div
                 className={cn(
-                    "p-6 border-b flex justify-between items-center backdrop-blur-sm sticky top-0 z-10",
-                    isLight ? "bg-white/80 border-slate-100" : "bg-slate-900/50 border-slate-800"
+                    "p-8 border-b flex justify-between items-center sticky top-0 z-10",
+                    isLight ? "bg-transparent border-slate-100" : "bg-slate-900/50 border-slate-800"
                 )}
             >
                 <h3
                     className={cn(
-                        "text-lg font-semibold",
+                        "text-xl font-bold tracking-tight",
                         isLight ? "text-slate-900" : "text-slate-100"
                     )}
                 >
                     Risk Monitoring
                 </h3>
-                <button className="text-xs font-medium text-indigo-500 hover:text-indigo-600 transition-colors">
-                    View All Users
+                <button className="text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
+                    View full directory
                 </button>
             </div>
 
@@ -45,30 +40,30 @@ const RiskTable = ({ data, variant = 'dark' }) => {
                         className={cn(
                             "sticky top-0 z-0",
                             isLight
-                                ? "bg-slate-50 text-slate-500"
+                                ? "bg-slate-50/50 text-slate-500"
                                 : "bg-slate-950/50 text-slate-400"
                         )}
                     >
                         <tr>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider">
                                 User ID
                             </th>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider">
                                 Age
                             </th>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider">
                                 Affiliation
                             </th>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider">
                                 Risk Score
                             </th>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider">
                                 Level
                             </th>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider">
                                 Last Check-in
                             </th>
-                            <th className="px-6 py-4 font-semibold text-xs uppercase tracking-wider text-right">
+                            <th className="px-8 py-5 font-bold text-sm uppercase tracking-wider text-right">
                                 Action
                             </th>
                         </tr>
@@ -91,15 +86,15 @@ const RiskTable = ({ data, variant = 'dark' }) => {
                                 className={cn(
                                     "group transition-all duration-200 cursor-pointer",
                                     isLight
-                                        ? "hover:bg-slate-50"
+                                        ? "hover:bg-blue-50/30"
                                         : "hover:bg-slate-800/40"
                                 )}
                             >
                                 <td
                                     className={cn(
-                                        "px-6 py-4 text-sm font-medium",
+                                        "px-8 py-5 text-sm font-medium",
                                         isLight
-                                            ? "text-slate-600 group-hover:text-slate-950"
+                                            ? "text-slate-600 group-hover:text-blue-700"
                                             : "text-slate-300 group-hover:text-white"
                                     )}
                                 >
@@ -108,7 +103,7 @@ const RiskTable = ({ data, variant = 'dark' }) => {
 
                                 <td
                                     className={cn(
-                                        "px-6 py-4 text-sm",
+                                        "px-8 py-5 text-sm",
                                         isLight
                                             ? "text-slate-500"
                                             : "text-slate-400"
@@ -119,7 +114,7 @@ const RiskTable = ({ data, variant = 'dark' }) => {
 
                                 <td
                                     className={cn(
-                                        "px-6 py-4 text-sm",
+                                        "px-8 py-5 text-sm",
                                         isLight
                                             ? "text-slate-500"
                                             : "text-slate-400"
@@ -130,7 +125,7 @@ const RiskTable = ({ data, variant = 'dark' }) => {
 
                                 <td
                                     className={cn(
-                                        "px-6 py-4 text-sm font-mono",
+                                        "px-8 py-5 text-sm font-mono font-bold",
                                         isLight
                                             ? "text-slate-600"
                                             : "text-slate-300"
@@ -139,14 +134,14 @@ const RiskTable = ({ data, variant = 'dark' }) => {
                                     {user.riskScore}
                                 </td>
 
-                                <td className="px-6 py-4">
+                                <td className="px-8 py-5">
                                     <RiskBadge level={user.riskLevel} />
                                 </td>
 
                                 {/* ✅ FIXED LAST CHECK-IN */}
                                 <td
                                     className={cn(
-                                        "px-6 py-4 text-sm",
+                                        "px-8 py-5 text-sm",
                                         isLight
                                             ? "text-slate-500"
                                             : "text-slate-400"
@@ -154,12 +149,17 @@ const RiskTable = ({ data, variant = 'dark' }) => {
                                 >
                                     {user.lastCheckin
                                         ? new Date(
-                                              user.lastCheckin
-                                          ).toLocaleString()
+                                            user.lastCheckin
+                                        ).toLocaleString(undefined, {
+                                            month: 'short',
+                                            day: 'numeric',
+                                            hour: '2-digit',
+                                            minute: '2-digit'
+                                        })
                                         : "N/A"}
                                 </td>
 
-                                <td className="px-6 py-4 text-right">
+                                <td className="px-8 py-5 text-right">
                                     <button
                                         onClick={(e) => {
                                             e.stopPropagation();
@@ -168,9 +168,9 @@ const RiskTable = ({ data, variant = 'dark' }) => {
                                             );
                                         }}
                                         className={cn(
-                                            "p-2 rounded-lg transition-all transform hover:scale-110",
+                                            "p-3 rounded-xl transition-all transform hover:scale-110",
                                             isLight
-                                                ? "hover:bg-indigo-50 text-slate-400 hover:text-indigo-600"
+                                                ? "bg-slate-50 text-slate-400 hover:text-blue-600 group-hover:bg-white overflow-hidden shadow-sm"
                                                 : "hover:bg-slate-700/50 text-slate-400 hover:text-indigo-400"
                                         )}
                                     >

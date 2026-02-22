@@ -1,11 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { TrendingUp, TrendingDown } from "lucide-react";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs) {
-  return twMerge(clsx(inputs));
-}
+import { cn } from "@/lib/utils";
 
 const StatCard = ({
   title,
@@ -27,9 +22,9 @@ const StatCard = ({
   return (
     <div
       className={cn(
-        "border rounded-2xl p-6 shadow-xl hover:scale-[1.02] transition-all duration-500 group relative overflow-hidden",
+        "border rounded-[32px] p-8 shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:scale-[1.02] transition-all duration-500 group relative overflow-hidden",
         isLight
-          ? "bg-white border-slate-200"
+          ? "bg-white/80 backdrop-blur-sm border-slate-100"
           : "bg-gradient-to-br from-slate-900 to-slate-800 border-slate-800/60",
         isPulsing && !isLight && "border-indigo-500/40 shadow-indigo-500/10",
         isPulsing && isLight && "border-indigo-200 shadow-indigo-50",
@@ -45,13 +40,13 @@ const StatCard = ({
         />
       )}
 
-      <div className="flex justify-between items-start mb-4 relative z-10">
+      <div className="flex justify-between items-start mb-6 relative z-10">
         <div>
           <p
             className={cn(
-              "text-sm font-medium transition-colors",
+              "text-sm font-semibold uppercase tracking-wider transition-colors opacity-60",
               isLight
-                ? "text-slate-500 group-hover:text-slate-600"
+                ? "text-slate-600 group-hover:text-slate-900"
                 : "text-slate-400 group-hover:text-slate-300",
             )}
           >
@@ -59,7 +54,7 @@ const StatCard = ({
           </p>
           <h3
             className={cn(
-              "text-2xl font-bold mt-1 tracking-tight transition-all duration-700",
+              "text-3xl font-extrabold mt-2 tracking-tight transition-all duration-700",
               isPulsing
                 ? isLight
                   ? "text-indigo-600 scale-105"
