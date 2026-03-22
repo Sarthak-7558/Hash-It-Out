@@ -9,6 +9,8 @@ function Home() {
       <p className="text-lg text-gray-600 max-w-2xl">
         This template is clean and ready. It includes Vite, React, Tailwind CSS, and Clerk authentication setup properly. Start building your next great idea!
       </p>
+
+      <h1>Initial Commit</h1>
     </div>
   );
 }
